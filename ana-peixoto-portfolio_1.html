@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana Peixoto — Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --paper: #f7f3ee;
+    --accent: #c45c2a;
+    --accent2: #7a5c3a;
+    --muted: #8a7d72;
+    --line: #d9cfc6;
+    --surface: #eee8e0;
+    --white: #fff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(247,243,238,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ---- HERO ---- */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 60px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    position: relative;
+  }
+
+  .hero-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--ink);
+    max-width: 380px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+    padding: 0.75rem 1.75rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: #a34920; transform: translateY(-1px); }
+
+  .btn-outline {
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    padding: 0.75rem 1.75rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    transition: background 0.2s;
+  }
+
+  .btn-outline:hover { background: var(--surface); }
+
+  .hero-right {
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .hero-illustration {
+    width: 100%;
+    max-width: 480px;
+    padding: 3rem 3rem 0;
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 1rem 1.25rem;
+    min-width: 140px;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+
+  /* ---- SECTIONS ---- */
+  section {
+    padding: 6rem 6rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--accent);
+    min-width: 28px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: var(--ink);
+    position: relative;
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin-top: 0.5rem;
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 0 6rem;
+  }
+
+  /* ---- SOBRE ---- */
+  #sobre .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .sobre-text p {
+    margin-bottom: 1.25rem;
+    color: var(--ink);
+    font-size: 1.05rem;
+    line-height: 1.85;
+  }
+
+  .sobre-text p:last-child { margin-bottom: 0; }
+
+  .sobre-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .highlight-item {
+    border-left: 3px solid var(--accent);
+    padding-left: 1.25rem;
+  }
+
+  .highlight-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .highlight-value {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ---- SKILLS ---- */
+  #skills .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-category {
+    background: var(--surface);
+    padding: 1.75rem;
+    border-top: 3px solid var(--accent);
+  }
+
+  .skill-cat-title {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1.25rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-tag {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+    color: var(--ink);
+    border-radius: 1px;
+  }
+
+  /* ---- FORMAÇÕES ---- */
+  #formacoes .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.5rem;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  .timeline-org {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-details {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .course-list {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .course-tag {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 0.2rem 0.6rem;
+    font-size: 0.78rem;
+    color: var(--ink);
+    border-radius: 1px;
+  }
+
+  /* ---- PROJETOS ---- */
+  #projetos .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(26,20,16,0.08);
+  }
+
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: var(--line);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 1rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .project-tag {
+    background: var(--surface);
+    font-size: 0.75rem;
+    color: var(--accent2);
+    padding: 0.2rem 0.6rem;
+    border-radius: 1px;
+    font-weight: 500;
+  }
+
+  /* ---- ARTIGOS ---- */
+  #artigos .artigos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .artigo-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    transition: padding-left 0.2s;
+  }
+
+  .artigo-item:hover { padding-left: 0.5rem; }
+
+  .artigo-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  .artigo-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .artigo-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(196, 92, 42, 0.08);
+    padding: 0.25rem 0.6rem;
+    white-space: nowrap;
+  }
+
+  .artigo-pdf-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px dashed var(--line);
+    padding: 0.15rem 0.5rem;
+    margin-left: 0.75rem;
+    vertical-align: middle;
+  }
+
+  .artigo-link {
+    display: flex;
+    align-items: center;
+  }
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ---- SONHOS ---- */
+  #sonhos {
+    background: var(--ink);
+    color: var(--paper);
+    max-width: 100%;
+    padding: 6rem 6rem;
+  }
+
+  #sonhos .section-title { color: var(--paper); }
+  #sonhos .section-num { color: var(--accent); }
+
+  .sonhos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-top: 3.5rem;
+  }
+
+  .sonho-item {
+    background: var(--ink);
+    padding: 2.5rem 2rem;
+    transition: background 0.2s;
+  }
+
+  .sonho-item:hover { background: #2a201a; }
+
+  .sonho-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 0.5rem;
+  }
+
+  .sonho-desc {
+    font-size: 0.88rem;
+    color: rgba(247,243,238,0.55);
+    line-height: 1.75;
+  }
+
+  .sonhos-quote {
+    margin-top: 4rem;
+    max-width: 600px;
+  }
+
+  .sonhos-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--paper);
+    line-height: 1.6;
+    border-left: 3px solid var(--accent);
+    padding-left: 1.5rem;
+  }
+
+  /* ---- CONTATO ---- */
+  #contato {
+    padding: 6rem 6rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .contato-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contato-info p {
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .contato-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contato-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.95rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    background: var(--white);
+    transition: border-color 0.2s, transform 0.15s;
+  }
+
+  .contato-link:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .contato-link-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+
+  /* ---- FORM ---- */
+  .contato-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-group input,
+  .form-group textarea {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    border-radius: 0;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .form-submit {
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .form-submit:hover { background: #a34920; transform: translateY(-1px); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--ink);
+    color: rgba(247,243,238,0.4);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+  }
+
+  footer span { color: var(--accent); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 4rem 2rem 4rem 2rem; }
+
+    section, #sonhos, #contato { padding: 4rem 2rem; }
+    .section-divider { margin: 0 2rem; }
+
+    #sobre .sobre-grid,
+    .contato-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+    nav { padding: 0 1.5rem; }
+    .nav-links { gap: 1.25rem; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .artigo-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .artigo-num { text-align: left; }
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag { animation: fadeUp 0.5s ease both; }
+  .hero-name { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-subtitle { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-desc { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-ctas { animation: fadeUp 0.6s 0.4s ease both; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">Ana Peixoto</a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#formacoes">Formação</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#artigos">Artigos</a></li>
+    <li><a href="#sonhos">Sonhos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="padding:0; max-width:100%;">
+  <div class="hero-left">
+    <div class="hero-tag">Bahia, Brasil · 21 anos</div>
+    <h1 class="hero-name">Ana<br><em>Peixoto</em></h1>
+    <p class="hero-subtitle">Redes de Computadores · Design · IA</p>
+    <p class="hero-desc">
+      Estudante de Tecnologia apaixonada por conectar pessoas, sistemas e ideias. 
+      Construindo pontes entre redes, design centrado no usuário e inteligência artificial aplicada à educação.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contato" class="btn-primary">Entre em contato</a>
+      <a href="#formacoes" class="btn-outline">Ver formação</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg class="hero-illustration" viewBox="0 0 420 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="40" y="40" width="260" height="180" rx="4" fill="#c45c2a" opacity="0.12"/>
+      <rect x="60" y="60" width="220" height="140" rx="2" fill="#c45c2a" opacity="0.18"/>
+      <circle cx="290" cy="180" r="90" fill="#7a5c3a" opacity="0.08"/>
+      <rect x="40" y="260" width="120" height="8" rx="2" fill="#1a1410" opacity="0.15"/>
+      <rect x="40" y="278" width="200" height="6" rx="2" fill="#1a1410" opacity="0.08"/>
+      <rect x="40" y="294" width="160" height="6" rx="2" fill="#1a1410" opacity="0.08"/>
+      <rect x="40" y="320" width="80" height="32" rx="2" fill="#c45c2a" opacity="0.85"/>
+      <rect x="132" y="320" width="80" height="32" rx="2" fill="#1a1410" opacity="0.1"/>
+      <circle cx="340" cy="60" r="40" fill="#c45c2a" opacity="0.15"/>
+      <circle cx="340" cy="60" r="24" fill="#c45c2a" opacity="0.25"/>
+      <line x1="40" y1="420" x2="340" y2="420" stroke="#d9cfc6" stroke-width="1"/>
+      <circle cx="100" cy="420" r="5" fill="#c45c2a"/>
+      <circle cx="180" cy="420" r="5" fill="#1a1410" opacity="0.2"/>
+      <circle cx="260" cy="420" r="5" fill="#1a1410" opacity="0.2"/>
+    </svg>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">450h+</div>
+        <div class="stat-label">de formação</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">instituições</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Sobre mim</h2>
+  </div>
+  <div class="sobre-grid">
+    <div class="sobre-text">
+      <p>
+        Sou Ana Peixoto, 21 anos, da Bahia. Atualmente cursando 
+        <strong>Redes de Computadores no IFBA</strong>, onde também construo experiência prática 
+        em organização de eventos, monitoria e projetos de extensão.
+      </p>
+      <p>
+        Tenho curiosidade genuína por tecnologia aplicada à educação — acredito que 
+        ferramentas digitais, quando bem desenhadas, têm o poder de incluir e transformar. 
+        Por isso me interesso tanto por <strong>UX/UI Design</strong> quanto por 
+        <strong>Inteligência Artificial</strong>.
+      </p>
+      <p>
+        Acredito que tecnologia bem desenhada começa pela escuta. Por isso busco formação 
+        em <strong>Educação Inclusiva</strong> — entender diferentes formas de aprender e 
+        interagir com o mundo é o que orienta meu olhar sobre design e sobre como construímos 
+        produtos verdadeiramente acessíveis.
+      </p>
+    </div>
+    <div class="sobre-highlights">
+      <div class="highlight-item">
+        <div class="highlight-label">Localização</div>
+        <div class="highlight-value">Bahia, Brasil</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-label">Graduação</div>
+        <div class="highlight-value">Redes de Computadores — IFBA</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-label">Interesses</div>
+        <div class="highlight-value">Tecnologia na Educação · UX/UI Design · IA · Marketing · Ilustração</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-label">Idiomas</div>
+        <div class="highlight-value">Português (nativo) · Inglês (básico)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Skills</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-category">
+      <div class="skill-cat-title">Redes & Infraestrutura</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Redes de Computadores</span>
+        <span class="skill-tag">Configuração de Roteadores</span>
+        <span class="skill-tag">Fundamentos de TI</span>
+        <span class="skill-tag">Hardware & Software</span>
+        <span class="skill-tag">Internet Prática</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Design & UX</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">UX/UI Design</span>
+        <span class="skill-tag">Design Centrado no Usuário</span>
+        <span class="skill-tag">Interação Humano-Digital</span>
+        <span class="skill-tag">Prototipagem</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Inteligência Artificial</div>
+      <div class="skill-tags">
+        <span class="skill-tag">IA Generativa</span>
+        <span class="skill-tag">Agentes de IA</span>
+        <span class="skill-tag">Automação com IA</span>
+        <span class="skill-tag">Pesquisa com IA</span>
+        <span class="skill-tag">Green Software</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Ferramentas & Office</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Microsoft Excel</span>
+        <span class="skill-tag">PowerPoint</span>
+        <span class="skill-tag">Office 365</span>
+        <span class="skill-tag">Texto Acadêmico</span>
+        <span class="skill-tag">Unity 3D (noções)</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Organização de Eventos</span>
+        <span class="skill-tag">Atendimento ao Público</span>
+        <span class="skill-tag">Educação Inclusiva</span>
+        <span class="skill-tag">Voluntariado</span>
+        <span class="skill-tag">Liderança Comunitária</span>
+        <span class="skill-tag">Comunicação</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Segurança & Outros</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Pentest (introdução)</span>
+        <span class="skill-tag">Registro de Marcas</span>
+        <span class="skill-tag">Neurociência Aplicada</span>
+        <span class="skill-tag">Projetos de Sistemas TI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- FORMAÇÕES -->
+<section id="formacoes">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Formação</h2>
+  </div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-org">IFBA — Instituto Federal da Bahia</div>
+      <div class="timeline-title">Graduação em Redes de Computadores</div>
+      <div class="timeline-details">Campus Santo Antônio de Jesus · Em andamento</div>
+      <div class="course-list">
+        <span class="course-tag">Interfaces com Figma (20h)</span>
+        <span class="course-tag">Desenvolvimento de Jogos Unity 3D (8h)</span>
+        <span class="course-tag">Pentest: Técnicas e Ferramentas (1h)</span>
+        <span class="course-tag">Registro de Marcas (4h)</span>
+        <span class="course-tag">UX/UI Design (4h)</span>
+        <span class="course-tag">Internet na Prática: Redes (Acolhimento XIII)</span>
+        <span class="course-tag">Texto Acadêmico: linguagens e tecnologia (8h)</span>
+        <span class="course-tag">Comissão de Acolhimento 2024.1, 2024.2, 2025.1 (120h)</span>
+        <span class="course-tag">Voluntariado SOUPARÇA (90h)</span>
+        <span class="course-tag">Workshop Tecendo o Futuro: Redes Digitais (20h)</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-org">Fundação Bradesco — Escola Virtual</div>
+      <div class="timeline-title">Trilha de TI, Office e Habilidades Interpessoais</div>
+      <div class="timeline-details">80+ horas de cursos certificados</div>
+      <div class="course-list">
+        <span class="course-tag">Fundamentos de TI: Hardware e Software (7h)</span>
+        <span class="course-tag">Projetos de Sistemas de TI (15h)</span>
+        <span class="course-tag">Office 365 (5h)</span>
+        <span class="course-tag">Excel Intermediário (20h)</span>
+        <span class="course-tag">PowerPoint Básico (8h)</span>
+        <span class="course-tag">Educação Inclusiva (20h)</span>
+        <span class="course-tag">Atendimento ao Público (10h)</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-org">PUCRS — Pontifícia Universidade Católica do RS</div>
+      <div class="timeline-title">Cursos de Extensão Universitária</div>
+      <div class="timeline-details">20 horas · Foco em cognição e experiência do usuário</div>
+      <div class="course-list">
+        <span class="course-tag">Design Centrado no Usuário (10h)</span>
+        <span class="course-tag">Neurociência do Desenvolvimento (10h)</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-org">DIO · DAXUS · Dr. Harrson S. Santana</div>
+      <div class="timeline-title">Formações em Inteligência Artificial</div>
+      <div class="timeline-details">22 horas · Plataformas independentes e eventos online</div>
+      <div class="course-list">
+        <span class="course-tag">Imersão IA na Prática — DAXUS (8h)</span>
+        <span class="course-tag">Ferramentas aos Agentes de IA (6h)</span>
+        <span class="course-tag">Mini Review com IA Generativa (6h)</span>
+        <span class="course-tag">Green Software Development — DIO (2h)</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- PROJETOS -->
+<section id="projetos">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Projetos</h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-title">Este Portfólio</div>
+      <div class="project-desc">
+        Site pessoal construído com HTML, CSS e JavaScript puro, com auxílio de 
+        Inteligência Artificial. Consolida aprendizado em desenvolvimento web, 
+        design editorial e apresentação profissional de conteúdo.
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">HTML/CSS</span>
+        <span class="project-tag">JavaScript</span>
+        <span class="project-tag">Design</span>
+        <span class="project-tag">IA</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-title">Plataforma Web WCAG</div>
+      <div class="project-desc">
+        Desenvolvimento de uma plataforma web orientada pelas diretrizes de 
+        acessibilidade WCAG. Foco em garantir que o conteúdo digital seja 
+        utilizável por pessoas com diferentes necessidades e capacidades.
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">Acessibilidade</span>
+        <span class="project-tag">WCAG</span>
+        <span class="project-tag">UX/UI</span>
+        <span class="project-tag">HTML/CSS</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-title">Agentes de IA Nativos</div>
+      <div class="project-desc">
+        Estudo e prototipagem de agentes de IA nativos voltados à automação 
+        de tarefas cognitivas e pesquisa científica, aplicando ferramentas 
+        de IA generativa em fluxos práticos do dia a dia.
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">IA Generativa</span>
+        <span class="project-tag">Agentes</span>
+        <span class="project-tag">Automação</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div class="project-title">Voluntariado SOUPARÇA — Permanência e Êxito</div>
+      <div class="project-desc">
+        Projeto de ensino voltado à permanência e êxito de estudantes, com 90 horas 
+        de atuação. Apoio pedagógico e acompanhamento de alunos em risco de evasão.
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">Voluntariado</span>
+        <span class="project-tag">Educação Inclusiva</span>
+        <span class="project-tag">90h</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ARTIGOS -->
+<section id="artigos">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Artigos & Reflexões</h2>
+  </div>
+  <div class="artigos-list">
+    <div class="artigo-item" onclick="alert('Em breve: adicione o PDF deste artigo ao projeto e atualize o href.')">
+      <div class="artigo-num">01</div>
+      <div class="artigo-title artigo-link">Artigo 1 <span class="artigo-pdf-badge">PDF em breve</span></div>
+      <div class="artigo-tag">Em breve</div>
+    </div>
+    <div class="artigo-item" onclick="alert('Em breve: adicione o PDF deste artigo ao projeto e atualize o href.')">
+      <div class="artigo-num">02</div>
+      <div class="artigo-title artigo-link">Artigo 2 <span class="artigo-pdf-badge">PDF em breve</span></div>
+      <div class="artigo-tag">Em breve</div>
+    </div>
+    <div class="artigo-item" onclick="alert('Em breve: adicione o PDF deste artigo ao projeto e atualize o href.')">
+      <div class="artigo-num">03</div>
+      <div class="artigo-title artigo-link">Artigo 3 <span class="artigo-pdf-badge">PDF em breve</span></div>
+      <div class="artigo-tag">Em breve</div>
+    </div>
+    <div class="artigo-item" onclick="alert('Em breve: adicione o PDF deste artigo ao projeto e atualize o href.')">
+      <div class="artigo-num">04</div>
+      <div class="artigo-title artigo-link">Artigo 4 <span class="artigo-pdf-badge">PDF em breve</span></div>
+      <div class="artigo-tag">Em breve</div>
+    </div>
+  </div>
+  <p class="artigos-note">Clique em qualquer artigo para abrir o PDF. Os arquivos serão adicionados em breve.</p>
+</section>
+
+<!-- SONHOS -->
+<section id="sonhos" style="max-width:100%;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Sonhos & Visão</h2>
+    </div>
+    <div class="sonhos-grid">
+      <div class="sonho-item">
+        <div class="sonho-title">Tecnologia que inclui</div>
+        <div class="sonho-desc">Trabalhar com produtos digitais acessíveis de verdade — onde diferentes formas de aprender e interagir com o mundo são consideradas desde o início do projeto.</div>
+      </div>
+      <div class="sonho-item">
+        <div class="sonho-title">Educação transformadora</div>
+        <div class="sonho-desc">Contribuir para projetos que democratizem o acesso ao conhecimento na Bahia e no Brasil — por meio de tecnologia, design, metodologias inclusivas e comunidade.</div>
+      </div>
+      <div class="sonho-item">
+        <div class="sonho-title">Design com propósito</div>
+        <div class="sonho-desc">Unir ilustração e UX para criar interfaces que comuniquem com clareza e beleza — onde a forma segue a função humana e cada detalhe tem intenção.</div>
+      </div>
+      <div class="sonho-item">
+        <div class="sonho-title">IA no cotidiano</div>
+        <div class="sonho-desc">Construir automações e agentes que ajudem pessoas comuns a trabalharem melhor — sem precisar saber programar para se beneficiar da tecnologia.</div>
+      </div>
+      <div class="sonho-item">
+        <div class="sonho-title">Crescer aqui na Bahia</div>
+        <div class="sonho-desc">Mostrar que é possível construir uma carreira sólida em tecnologia sem sair do Nordeste — e que o lugar de onde você vem não define o limite do que você pode construir.</div>
+      </div>
+    </div>
+    <div class="sonhos-quote">
+      <blockquote>"Tecnologia sem empatia é só ruído. Design sem propósito é só decoração."</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">Contato</h2>
+  </div>
+  <div class="contato-grid">
+    <div class="contato-info">
+      <p>
+        Estou disponível para conversas sobre projetos, colaborações 
+        na área de Redes, UX ou Tecnologia Educacional, e também 
+        para trocar ideias sobre IA e automações.
+      </p>
+      <div class="contato-links">
+        <a href="mailto:anapeixoto.oficial@gmail.com" class="contato-link">
+          <div class="contato-link-icon">✉</div>
+          <span>anapeixoto.oficial@gmail.com</span>
+        </a>
+        <a href="https://linkedin.com/in/anapeixoto" target="_blank" class="contato-link">
+          <div class="contato-link-icon">in</div>
+          <span>linkedin.com/in/anapeixoto</span>
+        </a>
+        <a href="https://github.com/anapeixotooficial" target="_blank" class="contato-link">
+          <div class="contato-link-icon">{}</div>
+          <span>github.com/anapeixotooficial</span>
+        </a>
+      </div>
+    </div>
+    <div class="contato-form">
+      <div class="form-group">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" placeholder="Seu nome completo">
+      </div>
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="seu@email.com">
+      </div>
+      <div class="form-group">
+        <label for="assunto">Assunto</label>
+        <input type="text" id="assunto" placeholder="Sobre o que quer conversar?">
+      </div>
+      <div class="form-group">
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" rows="5" placeholder="Escreva sua mensagem..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Enviar mensagem →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <span>Ana Peixoto</span> · Feito com intenção · Bahia, Brasil</p>
+</footer>
+
+<script>
+  function handleSubmit() {
+    const nome = document.getElementById('nome').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const assunto = document.getElementById('assunto').value.trim();
+    const msg = document.getElementById('mensagem').value.trim();
+    if (!nome || !email || !msg) {
+      alert('Por favor, preencha nome, e-mail e mensagem.');
+      return;
+    }
+    const subject = encodeURIComponent(assunto || 'Contato via Portfólio');
+    const body = encodeURIComponent('Nome: ' + nome + '\nE-mail: ' + email + '\n\n' + msg);
+    window.location.href = 'mailto:anapeixoto.oficial@gmail.com?subject=' + subject + '&body=' + body;
+  }
+
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('section[id], div[id="hero"]');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    document.querySelectorAll('[id]').forEach(el => {
+      if (window.scrollY >= el.offsetTop - 80) current = el.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
