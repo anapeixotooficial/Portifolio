@@ -1,369 +1,397 @@
 /* ==========================================================================
-   MOTION ENGINE — GSAP 3 + ScrollTrigger + Cursor Magnético + Marquee Cinético
+   MOTOR DE MOVIMENTO — Lenis Smooth Scroll + GSAP 3 + ScrollTrigger
+   - Rolagem suave com inércia (Lenis) sincronizada ao ticker do GSAP
+   - Transição de entrada ÚNICA e distinta para cada seção principal
+   - Linha de conexão sutil (referência a redes) acompanhando a rolagem
+   - Navegação fluida com View Transitions API + fallback suave
+   - Respeito integral a prefers-reduced-motion
    ========================================================================== */
 
 (function () {
-  const hasGSAP = typeof window.gsap !== 'undefined';
-  if (hasGSAP && typeof window.ScrollTrigger !== 'undefined') {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+
+  if (hasGSAP) {
     gsap.registerPlugin(ScrollTrigger);
   }
 
-  /* ---------- 1. THEME TOGGLE ---------- */
-  const modeBtn = document.getElementById('mode-toggle');
-  const saved = localStorage.getItem('ana-v2-theme');
-  if (saved === 'light') {
-    document.documentElement.setAttribute('data-theme', 'light');
-    if (modeBtn) modeBtn.textContent = 'ESC';
-  }
-  if (modeBtn) {
-    modeBtn.addEventListener('click', () => {
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      if (isLight) {
-        document.documentElement.removeAttribute('data-theme');
-        localStorage.setItem('ana-v2-theme', 'dark');
-        modeBtn.textContent = 'CLARO';
-      } else {
-        document.documentElement.setAttribute('data-theme', 'light');
-        localStorage.setItem('ana-v2-theme', 'light');
-        modeBtn.textContent = 'ESCURO';
+  /* ------------------------------------------------------------------------
+     1. LENIS SMOOTH SCROLL (com inércia fluida a 60fps, desativado se reduced)
+     ------------------------------------------------------------------------ */
+  let lenis = null;
+  if (!reducedMotion && typeof window.Lenis !== 'undefined') {
+    lenis = new Lenis({
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.4
+    });
+
+    if (hasGSAP) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
       }
+      requestAnimationFrame(raf);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     2. BARRA DE PROGRESSO + LINHA DE CONEXÃO SVG (LIGANDO AS SEÇÕES)
+     ------------------------------------------------------------------------ */
+  const progressBar = document.getElementById('scroll-progress');
+  const railLine = document.getElementById('rail-active');
+  const railNodes = document.querySelectorAll('.rail-node');
+  const siteNav = document.getElementById('site-nav');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const mainSections = Array.from(document.querySelectorAll('section[id]'));
+
+  let railLen = 0;
+  if (railLine) {
+    railLen = railLine.getTotalLength();
+    railLine.style.strokeDasharray = railLen;
+    railLine.style.strokeDashoffset = railLen;
+  }
+
+  function updateScrollIndicators() {
+    const y = window.scrollY;
+    const maxY = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, y / maxY));
+
+    if (progressBar) {
+      progressBar.style.width = (ratio * 100).toFixed(2) + '%';
+    }
+    if (railLine) {
+      railLine.style.strokeDashoffset = (railLen * (1 - ratio)).toFixed(2);
+    }
+    if (siteNav) {
+      siteNav.classList.toggle('is-scrolled', y > 48);
+    }
+
+    // Identifica seção ativa e ilumina o nó correspondente na linha de conexão
+    let activeIdx = 0;
+    mainSections.forEach((sec, idx) => {
+      if (y >= sec.offsetTop - window.innerHeight * 0.35) {
+        activeIdx = idx;
+      }
+    });
+
+    const activeId = mainSections[activeIdx] ? mainSections[activeIdx].id : 'hero';
+    navLinks.forEach((a) => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
+    });
+    railNodes.forEach((node, idx) => {
+      node.classList.toggle('lit', idx <= activeIdx);
     });
   }
 
-  /* ---------- 2. PRELOADER HANDSHAKE TCP/IP + REVEAL DO HERO ---------- */
-  const preloader = document.getElementById('preloader');
-  const preNum = document.getElementById('preloader-num');
-  const preStep = document.getElementById('preloader-step');
-  const preBar = document.getElementById('preloader-bar-fill');
+  window.addEventListener('scroll', updateScrollIndicators, { passive: true });
+  updateScrollIndicators();
 
-  function runHeroIntro() {
-    if (!hasGSAP) return;
-    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    tl.from('.hero-top-row', { y: 20, opacity: 0, duration: 0.7 })
-      .from('.hero-headline .line-inner', {
-        yPercent: 115,
-        duration: 1.05,
-        stagger: 0.11
-      }, '-=0.4')
-      .from('.hero-bio, .hero-actions', {
-        y: 26,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.1
-      }, '-=0.65')
-      .from('.tel-cell', {
-        y: 22,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.07
-      }, '-=0.6')
-      .from('.hero-stage', {
-        clipPath: 'inset(12% 0% 12% 0%)',
-        opacity: 0,
-        duration: 1.0
-      }, '-=0.85');
+  /* ------------------------------------------------------------------------
+     3. NAVEGAÇÃO ANIMADA ENTRE SEÇÕES (View Transitions API + Lenis)
+     ------------------------------------------------------------------------ */
+  const veil = document.getElementById('route-veil');
+  const navList = document.getElementById('nav-links');
+  const navToggle = document.getElementById('nav-toggle');
+
+  if (navToggle && navList) {
+    navToggle.addEventListener('click', () => {
+      const open = navList.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
   }
 
-  if (preloader && hasGSAP) {
-    const obj = { p: 0 };
-    const tlPre = gsap.timeline();
-    tlPre.to(obj, {
-      p: 100,
-      duration: 1.05,
-      ease: 'power2.inOut',
-      onUpdate: () => {
-        const v = Math.round(obj.p);
-        if (preNum) preNum.textContent = String(v).padStart(3, '0') + '%';
-        if (preBar) preBar.style.width = v + '%';
-        if (preStep) {
-          if (v < 35) preStep.textContent = '[01/03] SYN → CONECTANDO AO NÓ IFBA-SAJ';
-          else if (v < 75) preStep.textContent = '[02/03] SYN-ACK → NEGOCIANDO OPENFLOW 1.3 + WCAG';
-          else preStep.textContent = '[03/03] ACK → SESSÃO ESTABELECIDA';
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const targetId = anchor.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+      const targetEl = document.querySelector(targetId);
+      if (!targetEl) return;
+
+      e.preventDefault();
+      if (navList) navList.classList.remove('open');
+
+      const navigate = () => {
+        if (lenis) {
+          lenis.scrollTo(targetEl, { duration: 1.35, offset: -12 });
+        } else {
+          targetEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
         }
+      };
+
+      if (reducedMotion) {
+        navigate();
+        return;
       }
-    }).to(preloader, {
-      yPercent: -100,
-      duration: 0.85,
-      ease: 'expo.inOut',
-      onComplete: () => {
-        preloader.style.display = 'none';
-        runHeroIntro();
+
+      // Usa View Transitions API nativa quando disponível; senão usa véu suave
+      if (typeof document.startViewTransition === 'function') {
+        document.startViewTransition(() => {
+          navigate();
+        });
+      } else if (veil) {
+        veil.classList.add('active');
+        setTimeout(() => {
+          navigate();
+          setTimeout(() => veil.classList.remove('active'), 260);
+        }, 180);
+      } else {
+        navigate();
       }
     });
-  } else {
-    if (preloader) preloader.style.display = 'none';
-    runHeroIntro();
-  }
+  });
 
-  /* ---------- 3. CURSOR MAGNÉTICO CUSTOMIZADO ---------- */
-  const curDot = document.getElementById('custom-cursor');
-  const curRing = document.getElementById('custom-cursor-ring');
-
-  if (curDot && curRing && hasGSAP && window.matchMedia('(hover: hover)').matches) {
-    const xDot = gsap.quickTo(curDot, 'x', { duration: 0.14, ease: 'power3.out' });
-    const yDot = gsap.quickTo(curDot, 'y', { duration: 0.14, ease: 'power3.out' });
-    const xRing = gsap.quickTo(curRing, 'x', { duration: 0.38, ease: 'power3.out' });
-    const yRing = gsap.quickTo(curRing, 'y', { duration: 0.38, ease: 'power3.out' });
+  /* ------------------------------------------------------------------------
+     4. CURSOR SUTIL (ponto + anel com inércia GSAP)
+     ------------------------------------------------------------------------ */
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  if (!reducedMotion && hasGSAP && dot && ring && window.matchMedia('(hover: hover)').matches) {
+    const moveDotX = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3.out' });
+    const moveDotY = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3.out' });
+    const moveRingX = gsap.quickTo(ring, 'x', { duration: 0.36, ease: 'power3.out' });
+    const moveRingY = gsap.quickTo(ring, 'y', { duration: 0.36, ease: 'power3.out' });
 
     window.addEventListener('mousemove', (e) => {
-      xDot(e.clientX);
-      yDot(e.clientY);
-      xRing(e.clientX);
-      yRing(e.clientY);
+      moveDotX(e.clientX);
+      moveDotY(e.clientY);
+      moveRingX(e.clientX);
+      moveRingY(e.clientY);
     });
 
-    document.querySelectorAll('[data-cursor]').forEach((el) => {
-      el.addEventListener('mouseenter', () => {
-        const lbl = el.getAttribute('data-cursor');
-        curDot.textContent = lbl;
-        curDot.classList.add('is-label');
-      });
-      el.addEventListener('mouseleave', () => {
-        curDot.textContent = '';
-        curDot.classList.remove('is-label');
-      });
+    document.querySelectorAll('a, button, [data-zoom]').forEach((el) => {
+      el.addEventListener('mouseenter', () => ring.classList.add('is-hover'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('is-hover'));
     });
   }
 
-  /* ---------- 4. BOTÕES MAGNÉTICOS COM RETORNO ELÁSTICO ---------- */
-  if (hasGSAP && window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.mag-btn').forEach((btn) => {
-      btn.addEventListener('mousemove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const dx = (e.clientX - r.left - r.width / 2) * 0.28;
-        const dy = (e.clientY - r.top - r.height / 2) * 0.28;
-        gsap.to(btn, { x: dx, y: dy, duration: 0.35, ease: 'power2.out' });
-      });
-      btn.addEventListener('mouseleave', () => {
-        gsap.to(btn, { x: 0, y: 0, duration: 0.65, ease: 'elastic.out(1, 0.4)' });
-      });
-    });
-  }
+  /* ------------------------------------------------------------------------
+     5. ANIMAÇÕES COREOGRAFADAS POR SEÇÃO (CADA SEÇÃO TEM TRANSIÇÃO PRÓPRIA)
+     ------------------------------------------------------------------------ */
+  if (!reducedMotion && hasGSAP) {
+    /* HERO: Máscara tipográfica por linha + Ken Burns lento no retrato da Ana */
+    const heroTl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    heroTl
+      .from('.hero-portrait-bg', { scale: 1.12, duration: 1.8, ease: 'power2.out' }, 0)
+      .from('.hero-kicker', { y: 18, opacity: 0, duration: 0.8 }, 0.15)
+      .from('.hero-name .line-inner', { yPercent: 112, duration: 1.15, stagger: 0.12 }, 0.22)
+      .from('.hero-statement', { y: 26, opacity: 0, duration: 0.95 }, 0.52)
+      .from('.hero-links', { y: 20, opacity: 0, duration: 0.85 }, 0.68)
+      .from('.hero-numbers > div', { y: 20, opacity: 0, duration: 0.75, stagger: 0.08 }, 0.78);
 
-  /* ---------- 5. MARQUEE CINÉTICO REATIVO À VELOCIDADE DO SCROLL ---------- */
-  const marqueeTrack = document.getElementById('marquee-track');
-  if (marqueeTrack && hasGSAP) {
-    const marqueeTween = gsap.to(marqueeTrack, {
-      xPercent: -50,
-      repeat: -1,
-      duration: 24,
-      ease: 'none'
+    // Parallax sutil do retrato ao sair do Hero
+    gsap.to('.hero-portrait-bg', {
+      yPercent: 10,
+      ease: 'none',
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
     });
 
-    let lastY = window.scrollY;
-    let resetTimer = null;
-    window.addEventListener('scroll', () => {
-      const delta = Math.abs(window.scrollY - lastY);
-      lastY = window.scrollY;
-      const boost = Math.min(4.5, 1 + delta * 0.08);
-      gsap.to(marqueeTween, { timeScale: boost, duration: 0.25 });
-      clearTimeout(resetTimer);
-      resetTimer = setTimeout(() => {
-        gsap.to(marqueeTween, { timeScale: 1, duration: 0.7 });
-      }, 140);
-    }, { passive: true });
-  }
-
-  /* ---------- 6. SCROLLTRIGGER ANIMAÇÕES NAS SEÇÕES ---------- */
-  if (hasGSAP && typeof window.ScrollTrigger !== 'undefined') {
-    gsap.utils.toArray('.sec-reveal').forEach((el) => {
-      gsap.from(el, {
-        y: 44,
-        opacity: 0,
-        duration: 0.9,
-        ease: 'expo.out',
-        scrollTrigger: { trigger: el, start: 'top 86%', once: true }
-      });
+    /* SEÇÃO 01 (#sobre): TRANSIÇÃO TIPO CORTINA VERTICAL + MANIFESTO */
+    gsap.from('#sobre', {
+      clipPath: 'inset(10% 0% 0% 0%)',
+      duration: 1.1,
+      ease: 'expo.out',
+      scrollTrigger: { trigger: '#sobre', start: 'top 88%', once: true }
     });
 
-    gsap.from('.matrix-cell', {
+    gsap.from('#sobre .manifesto-text, #sobre .sobre-prose p', {
       y: 36,
       opacity: 0,
-      duration: 0.75,
-      stagger: 0.08,
-      ease: 'expo.out',
-      scrollTrigger: { trigger: '.matrix-grid', start: 'top 82%', once: true }
-    });
-
-    gsap.utils.toArray('.case-visual').forEach((box) => {
-      gsap.from(box, {
-        clipPath: 'inset(10% 0% 10% 0%)',
-        y: 36,
-        opacity: 0,
-        duration: 1.0,
-        ease: 'expo.out',
-        scrollTrigger: { trigger: box, start: 'top 84%', once: true }
-      });
-    });
-
-    gsap.from('.chapter', {
-      x: 32,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.14,
-      ease: 'expo.out',
-      scrollTrigger: { trigger: '.action-chapters', start: 'top 82%', once: true }
-    });
-
-    gsap.from('.cert-row', {
-      y: 22,
-      opacity: 0,
-      duration: 0.6,
-      stagger: 0.05,
+      duration: 0.95,
+      stagger: 0.12,
       ease: 'power3.out',
-      scrollTrigger: { trigger: '.cert-table', start: 'top 84%', once: true }
+      scrollTrigger: { trigger: '#sobre .sobre-intro', start: 'top 78%', once: true }
     });
 
-    gsap.from('.book-folio', {
-      y: 42,
+    gsap.from('#sobre .interest-row', {
+      y: 30,
       opacity: 0,
       duration: 0.8,
       stagger: 0.09,
-      ease: 'expo.out',
-      scrollTrigger: { trigger: '.shelf-grid', start: 'top 82%', once: true }
+      ease: 'power3.out',
+      scrollTrigger: { trigger: '#sobre .interests-list', start: 'top 82%', once: true }
     });
-  }
 
-  /* ---------- 7. CONSOLE INTERATIVO SDN/EDUCAÇÃO ---------- */
-  const out = document.getElementById('console-out');
-  const inp = document.getElementById('console-input');
-  if (out && inp) {
-    const cmds = {
-      help: () => [
-        'Comandos: whoami | docencia | lattes | sdn | qos | livros | clear'
-      ],
-      whoami: () => [
-        'Ana Beatriz Moreira Peixoto (PEIXOTO, A. B. M.) — IFBA SAJ, Bahia.',
-        'Professora de Capacitação em Informática (CBI) · Graduanda em Redes de Computadores.'
-      ],
-      docencia: () => [
-        '[DOC] Professora de Capacitação em Informática — CBI Informática (2026–atual)',
-        '[OFC] Ministrante: Internet na Prática: Redes, Roteadores e Configurações (IFBA 2025)',
-        '[MAT] Material didático autoral: Tecnologia Wi-Fi e Propagação de RF (2025)',
-        '[EXT] Voluntária SOUPARÇA (90h) · CPAA Acolhimento (120h) · Monitora XIV Acolhimento (30h)'
-      ],
-      lattes: () => [
-        'CNPq Lattes ID: 1722613087270154',
-        'Link: http://lattes.cnpq.br/1722613087270154'
-      ],
-      sdn: () => [
-        '[UP] OpenDaylight (OpenFlow 1.3 + NETCONF) + Mininet Failover OK.',
-        '[UP] Topologia Campus IFBA-SAJ sem ponto único de falha.'
-      ],
-      qos: () => [
-        '[LAB] 30 rodadas (IC 95%): RTT Caixas -93.8% | Perda 0.00% | Jitter -90.6%.'
-      ],
-      livros: () => [
-        'Paulo Freire · bell hooks · Andrew Tanenbaum · Don Norman · Seymour Papert · Grace Hopper'
-      ],
-      clear: () => { out.innerHTML = ''; return []; }
-    };
+    /* PARALLAX EM TODOS OS INTERLÚDIOS FOTOGRÁFICOS EM TELA CHEIA */
+    gsap.utils.toArray('.photo-chapter').forEach((chapter) => {
+      const bg = chapter.querySelector('.photo-chapter-bg');
+      if (!bg) return;
+      gsap.fromTo(
+        bg,
+        { yPercent: -8, scale: 1.08 },
+        {
+          yPercent: 8,
+          scale: 1.0,
+          ease: 'none',
+          scrollTrigger: { trigger: chapter, start: 'top bottom', end: 'bottom top', scrub: true }
+        }
+      );
+    });
 
-    const write = (txt, color) => {
-      const p = document.createElement('div');
-      p.style.color = color || '#d6cec2';
-      p.textContent = txt;
-      out.appendChild(p);
-      out.scrollTop = out.scrollHeight;
-    };
+    /* SEÇÃO 02 (#projetos): DESLIZE LATERAL ALTERNADO + MÁSCARA COM ZOOM LENTO */
+    gsap.utils.toArray('.project-piece').forEach((piece, idx) => {
+      const media = piece.querySelector('.piece-frame');
+      const img = piece.querySelector('.piece-frame img');
+      const copy = piece.querySelector('.piece-copy');
+      const fromX = idx % 2 === 0 ? -48 : 48;
 
-    const exec = (raw) => {
-      const c = raw.trim().toLowerCase();
-      if (!c) return;
-      write('ana@ifba-sdn:~$ ' + c, '#e85d2a');
-      if (cmds[c]) cmds[c]().forEach((l) => write(l, '#2ee59d'));
-      else write('Comando desconhecido. Digite "help".', '#e9c46a');
-    };
-
-    write('Sessão ativa · nó IFBA-SAJ (OpenFlow 1.3). Digite "help".', '#9e9589');
-
-    inp.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        exec(inp.value);
-        inp.value = '';
+      if (media) {
+        gsap.from(media, {
+          clipPath: idx % 2 === 0 ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 0% 100%)',
+          duration: 1.15,
+          ease: 'expo.out',
+          scrollTrigger: { trigger: piece, start: 'top 82%', once: true }
+        });
+      }
+      if (img) {
+        gsap.from(img, {
+          scale: 1.18,
+          duration: 1.35,
+          ease: 'expo.out',
+          scrollTrigger: { trigger: piece, start: 'top 82%', once: true }
+        });
+      }
+      if (copy) {
+        gsap.from(copy, {
+          x: -fromX * 0.6,
+          opacity: 0,
+          duration: 0.95,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: piece, start: 'top 80%', once: true }
+        });
       }
     });
 
-    document.querySelectorAll('.cmd-pill').forEach((b) => {
-      b.addEventListener('click', () => exec(b.getAttribute('data-cmd')));
+    /* SEÇÃO 03 (#acoes): MÁSCARA CIRCULAR EXPANSIVA NA FOTO DE ENSINO */
+    const circleStage = document.querySelector('#acoes .circle-stage');
+    if (circleStage) {
+      gsap.fromTo(
+        circleStage,
+        { clipPath: 'circle(12% at 50% 50%)' },
+        {
+          clipPath: 'circle(140% at 50% 50%)',
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: circleStage,
+            start: 'top 85%',
+            end: 'top 15%',
+            scrub: 0.7
+          }
+        }
+      );
+    }
+
+    gsap.utils.toArray('.teaching-row').forEach((row) => {
+      gsap.from(row, {
+        y: 44,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: row, start: 'top 86%', once: true }
+      });
+    });
+
+    /* SEÇÃO 04 (#certificados): DESLIZE HORIZONTAL EM CASCATA */
+    gsap.from('#certificados .cert-entry', {
+      x: -36,
+      opacity: 0,
+      duration: 0.7,
+      stagger: 0.06,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: '#certificados .cert-list', start: 'top 82%', once: true }
+    });
+
+    /* SEÇÃO 05 (#livros): FADE COM ZOOM SUAVE */
+    const booksBanner = document.querySelector('#livros .photo-chapter');
+    if (booksBanner) {
+      gsap.from(booksBanner, {
+        opacity: 0,
+        scale: 1.06,
+        duration: 1.1,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: booksBanner, start: 'top 85%', once: true }
+      });
+    }
+
+    gsap.from('#livros .book-entry', {
+      y: 36,
+      opacity: 0,
+      duration: 0.85,
+      stagger: 0.1,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: '#livros .books-grid', start: 'top 82%', once: true }
+    });
+
+    /* SEÇÃO 06 (#contato): SOBREPOSIÇÃO (STACKING REVEAL) EM ESCURO PROFUNDO */
+    gsap.from('#contato .contact-grid > *', {
+      y: 48,
+      opacity: 0,
+      duration: 1.0,
+      stagger: 0.16,
+      ease: 'expo.out',
+      scrollTrigger: { trigger: '#contato', start: 'top 80%', once: true }
     });
   }
 
-  /* ---------- 8. FILTROS, LIGHTBOX, MENU MOBILE & FORM ---------- */
+  /* ------------------------------------------------------------------------
+     6. FILTROS, LIGHTBOX & ENVIO REAL DE E-MAIL (FormSubmit AJAX)
+     ------------------------------------------------------------------------ */
   function bindFilter(group, selector) {
     const btns = document.querySelectorAll(`[data-fgroup="${group}"]`);
     const items = document.querySelectorAll(selector);
-    btns.forEach((b) => {
-      b.addEventListener('click', () => {
-        btns.forEach((x) => x.classList.remove('active'));
-        b.classList.add('active');
-        const f = b.getAttribute('data-f');
-        items.forEach((it) => {
-          const cats = (it.getAttribute('data-cat') || '').split(' ');
-          it.classList.toggle('hidden-item', f !== 'all' && !cats.includes(f));
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-f');
+        items.forEach((item) => {
+          const cats = (item.getAttribute('data-cat') || '').split(' ');
+          item.classList.toggle('is-hidden', filter !== 'all' && !cats.includes(filter));
         });
-        if (hasGSAP && typeof window.ScrollTrigger !== 'undefined') {
-          ScrollTrigger.refresh();
-        }
+        if (hasGSAP) ScrollTrigger.refresh();
       });
     });
   }
-  bindFilter('cases', '.case-row');
-  bindFilter('certs', '.cert-row');
+  bindFilter('cases', '.project-piece');
+  bindFilter('certs', '.cert-entry');
 
   // Lightbox
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightbox-img');
   const lbCap = document.getElementById('lightbox-cap');
-  const lbX = document.getElementById('lightbox-x');
+  const lbClose = document.getElementById('lightbox-close');
 
   document.querySelectorAll('[data-zoom]').forEach((el) => {
     el.addEventListener('click', () => {
       if (!lb || !lbImg) return;
       lbImg.src = el.getAttribute('data-zoom');
-      lbCap.textContent = el.getAttribute('data-cap') || '';
+      lbImg.alt = el.getAttribute('data-cap') || '';
+      if (lbCap) lbCap.textContent = el.getAttribute('data-cap') || '';
       lb.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      if (lenis) lenis.stop();
     });
   });
 
   const closeLb = () => {
     if (!lb) return;
     lb.classList.remove('open');
-    document.body.style.overflow = '';
+    if (lenis) lenis.start();
   };
-  if (lbX) lbX.addEventListener('click', closeLb);
+  if (lbClose) lbClose.addEventListener('click', closeLb);
   if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
 
-  // Mobile Menu
-  const burger = document.getElementById('burger-btn');
-  const navMenu = document.getElementById('nav-menu');
-  if (burger && navMenu) {
-    burger.addEventListener('click', () => navMenu.classList.toggle('open'));
-    navMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => navMenu.classList.remove('open')));
-  }
-
-  // Scroll Spy
-  const navAs = document.querySelectorAll('.nav-menu a');
-  const secs = document.querySelectorAll('section[id]');
-  window.addEventListener('scroll', () => {
-    let cur = 'hero';
-    secs.forEach((s) => { if (window.scrollY >= s.offsetTop - 160) cur = s.id; });
-    navAs.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
-  }, { passive: true });
-
-  // Form com envio REAL via FormSubmit AJAX (entrega direto em anapeixoto.oficial@gmail.com)
+  // Formulário com envio real via FormSubmit
   const form = document.getElementById('contact-form');
-  const formStatus = document.getElementById('form-status');
+  const feedback = document.getElementById('form-feedback');
   const submitBtn = document.getElementById('submit-btn');
-  const toast = document.getElementById('toast');
-  const notify = (m) => {
-    if (!toast) return;
-    toast.textContent = m;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 4000);
-  };
 
   if (form) {
     form.addEventListener('submit', async (e) => {
@@ -374,30 +402,20 @@
       const msg = document.getElementById('mensagem').value.trim();
 
       if (!nome || !email || !msg) {
-        if (formStatus) {
-          formStatus.className = 'form-status err';
-          formStatus.textContent = 'Preencha nome, e-mail e mensagem antes de enviar.';
-        }
-        notify('Preencha nome, e-mail e mensagem.');
+        if (feedback) feedback.textContent = 'Preencha nome, e-mail e mensagem antes de enviar.';
         return;
       }
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.querySelector('span').textContent = 'Enviando...';
+        submitBtn.textContent = 'Enviando...';
       }
-      if (formStatus) {
-        formStatus.className = 'form-status';
-        formStatus.style.display = 'none';
-      }
+      if (feedback) feedback.textContent = '';
 
       try {
         const res = await fetch('https://formsubmit.co/ajax/anapeixoto.oficial@gmail.com', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
             name: nome,
             email: email,
@@ -407,33 +425,22 @@
             _captcha: 'false'
           })
         });
-
         const data = await res.json();
         if (res.ok && (data.success === 'true' || data.success === true)) {
           form.reset();
-          if (formStatus) {
-            formStatus.className = 'form-status ok';
-            formStatus.style.display = 'block';
-            formStatus.textContent = 'Mensagem enviada com sucesso para anapeixoto.oficial@gmail.com!';
-          }
-          notify('E-mail enviado com sucesso!');
+          if (feedback) feedback.textContent = 'Mensagem enviada com sucesso para anapeixoto.oficial@gmail.com.';
         } else {
           throw new Error(data.message || 'Falha no envio');
         }
       } catch (err) {
-        if (formStatus) {
-          formStatus.className = 'form-status err';
-          formStatus.style.display = 'block';
-          formStatus.textContent = 'Não foi possível enviar automaticamente. Abrindo seu cliente de e-mail...';
-        }
-        notify('Abrindo aplicativo de e-mail como alternativa...');
+        if (feedback) feedback.textContent = 'Abrindo seu cliente de e-mail como alternativa...';
         const s = encodeURIComponent(assunto || 'Contato via Portfólio — Ana Peixoto');
         const b = encodeURIComponent(`Nome: ${nome}\nE-mail: ${email}\n\n${msg}`);
         window.location.href = `mailto:anapeixoto.oficial@gmail.com?subject=${s}&body=${b}`;
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.querySelector('span').textContent = 'Enviar Mensagem';
+          submitBtn.textContent = 'Enviar Mensagem';
         }
       }
     });
