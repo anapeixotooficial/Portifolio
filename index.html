@@ -3,927 +3,785 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio de Ana Beatriz Moreira Peixoto — Redes de Computadores (IFBA SAJ), SDN, Segurança, QoS, Educação Inclusiva, UX/UI e IA.">
-  <title>Ana Peixoto — Redes de Computadores, Educação Inclusiva &amp; Tecnologia</title>
+  <meta name="description" content="Ana Beatriz Moreira Peixoto — Portfólio autoral em Redes de Computadores (SDN, QoS, Segurança IPS), Educação Inclusiva (WCAG), UX/UI e IA.">
+  <title>Ana Peixoto — Redes de Computadores &amp; Educação</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+  <!-- Textura editorial & Blueprint ortogonal -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <canvas id="blueprint-canvas" aria-hidden="true"></canvas>
 
-  <!-- Barra de progresso de leitura -->
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <!-- Cursor magnético customizado -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true"></div>
+  <div class="custom-cursor-ring" id="custom-cursor-ring" aria-hidden="true"></div>
 
-  <!-- Canvas interativo de topologia SDN + Educação (clique para disparar pulso!) -->
-  <canvas id="network-canvas" aria-hidden="true"></canvas>
+  <!-- Preloader Cinematográfico: Handshake TCP/IP -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-top">
+      <span>ANA PEIXOTO // PORTFÓLIO 2026</span>
+      <span>IFBA · SANTO ANTÔNIO DE JESUS — BA</span>
+    </div>
+    <div class="preloader-center">
+      <div class="preloader-step" id="preloader-step">[01/03] SYN → INICIANDO HANDSHAKE</div>
+      <div class="preloader-num" id="preloader-num">000%</div>
+    </div>
+    <div class="preloader-bar">
+      <div class="preloader-bar-fill" id="preloader-bar-fill"></div>
+    </div>
+  </div>
 
-  <!-- Navegação -->
-  <header class="navbar" id="navbar">
-    <div class="nav-inner">
-      <a href="#hero" class="brand" aria-label="Início — Ana Peixoto">
-        <span class="brand-node" aria-hidden="true">AP</span>
-        <span>Ana Peixoto</span>
+  <!-- Navegação Arquitetônica -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#hero" class="brand-mark" data-cursor="INÍCIO">
+        <span class="brand-sig">AP</span>
+        <span>ANA PEIXOTO</span>
       </a>
 
       <nav aria-label="Navegação principal">
-        <ul class="nav-links" id="nav-links">
+        <ul class="nav-menu" id="nav-menu">
           <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#interesses">Interesses</a></li>
           <li><a href="#projetos">Projetos</a></li>
           <li><a href="#acoes">Ações</a></li>
           <li><a href="#certificados">Certificados</a></li>
-          <li><a href="#livros">Livros &amp; Pensadores</a></li>
+          <li><a href="#livros">Livros</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
 
-      <div class="nav-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" title="Alternar tema claro/escuro" aria-label="Alternar tema claro ou escuro">☀️</button>
-        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <div class="topbar-right">
+        <div class="live-coord"><span class="dot"></span> 12.96°S 39.26°W · BAHIA</div>
+        <button class="mode-btn" id="mode-toggle" type="button" data-cursor="TEMA">CLARO</button>
+        <button class="burger-btn" id="burger-btn" type="button">MENU</button>
       </div>
     </div>
   </header>
 
-  <div class="site-wrapper">
-    <main id="main-content">
+  <main>
+    <!-- ================================================================
+         HERO MONUMENTAL
+         ================================================================ -->
+    <section id="hero">
+      <div class="wrap">
+        <div class="hero-top-row">
+          <span>[00] REDES DE COMPUTADORES · EDUCAÇÃO INCLUSIVA · DESIGN</span>
+          <span>GRADUANDA IFBA SAJ // OPENFLOW 1.3 &amp; WCAG</span>
+        </div>
 
-      <!-- ================================================================
-           HERO — TOPOLOGIA VIVA + TERMINAL INTERATIVO + ILUSTRAÇÃO
-           ================================================================ -->
-      <section id="hero">
-        <div class="container">
-          <div class="hero-grid">
-            <div class="hero-content">
-              <div class="status-pill">
-                <span class="live-dot" aria-hidden="true"></span>
-                <span>IFBA SAJ · Bahia · Sistema Online (clique no fundo p/ ping)</span>
-              </div>
+        <h1 class="hero-headline">
+          <span class="line-mask"><span class="line-inner">REDES QUE</span></span>
+          <span class="line-mask"><span class="line-inner"><em>aproximam</em> PESSOAS</span></span>
+          <span class="line-mask"><span class="line-inner">&amp; <em>transformam</em> A EDUCAÇÃO.</span></span>
+        </h1>
 
-              <h1 class="hero-title">
-                Conectando <span class="highlight">Redes</span>,<br>
-                <span class="highlight">Educação</span> e Pessoas.
-              </h1>
+        <div class="hero-lower">
+          <div>
+            <p class="hero-bio">
+              Sou <strong>Ana Beatriz Moreira Peixoto</strong>. Entre o núcleo programável das redes
+              (<strong>SDN, QoS e Defesa em Profundidade</strong>) e a sala de aula inclusiva
+              (<strong>WCAG, UX/UI e Extensão Universitária</strong>), desenho infraestrutura e
+              plataformas digitais feitas para gente real.
+            </p>
 
-              <div class="typewriter-row" aria-live="polite">
-                <span>&gt;_</span>
-                <span id="typewriter-text"></span>
-                <span class="typewriter-cursor" aria-hidden="true"></span>
-              </div>
-
-              <p class="hero-desc">
-                Sou <strong>Ana Beatriz Moreira Peixoto</strong>, graduanda em <strong>Redes de Computadores no IFBA</strong>.
-                Construo infraestruturas inteligentes (<strong>SDN, QoS, Defesa em Profundidade</strong>) e plataformas
-                educacionais acessíveis (<strong>WCAG, UX/UI e IA</strong>) que aproximam tecnologia e inclusão.
-              </p>
-
-              <div class="hero-ctas">
-                <a href="#projetos" class="btn btn-primary">Explorar Projetos ↓</a>
-                <a href="#certificados" class="btn btn-glass">Certificados &amp; Ações</a>
-                <a href="#contato" class="btn btn-glass">Falar comigo</a>
-              </div>
-
-              <div class="hero-metrics">
-                <div class="metric-card">
-                  <div class="metric-val" data-count="450" data-suffix="h+">450h+</div>
-                  <div class="metric-lbl">Formação &amp; Extensão</div>
-                </div>
-                <div class="metric-card">
-                  <div class="metric-val amber" data-count="120" data-suffix="h">120h</div>
-                  <div class="metric-lbl">Acolhimento IFBA</div>
-                </div>
-                <div class="metric-card">
-                  <div class="metric-val violet" data-count="90" data-suffix="h">90h</div>
-                  <div class="metric-lbl">Voluntariado SOUPARÇA</div>
-                </div>
-                <div class="metric-card">
-                  <div class="metric-val emerald" data-count="93.8" data-prefix="-" data-suffix="%">-93.8%</div>
-                  <div class="metric-lbl">RTT no Lab QoS</div>
-                </div>
-              </div>
+            <div class="hero-actions">
+              <a href="#projetos" class="mag-btn" data-cursor="VER">
+                <span>Explorar Cases</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+              <a href="#contato" class="mag-btn ghost" data-cursor="OI">
+                <span>Iniciar Conversa</span>
+              </a>
             </div>
 
-            <!-- Lado direito: Arte Exclusiva + Terminal Interativo -->
-            <div class="hero-visual">
-              <div class="hero-art-frame">
-                <img
-                  src="assets/images/hero-network-edu.jpg"
-                  alt="Ilustração artística de redes de fibra óptica e switches SDN se conectando a livros abertos e salas de aula inclusivas"
-                  data-lightbox="assets/images/hero-network-edu.jpg"
-                  data-caption="Redes Programáveis &amp; Educação Inclusiva — Ilustração conceitual do portfólio"
-                >
-                <div class="hero-art-badge">
-                  <span>NODE: SDN-EDU-IFBA</span>
-                  <span>LATENCY: 0.9ms · WCAG AA/AAA</span>
-                </div>
+            <div class="telemetry-grid">
+              <div class="tel-cell">
+                <div class="tel-val">450h+</div>
+                <div class="tel-lbl">Formação Certificada</div>
               </div>
+              <div class="tel-cell">
+                <div class="tel-val accent">210h</div>
+                <div class="tel-lbl">Acolhimento &amp; SOUPARÇA</div>
+              </div>
+              <div class="tel-cell">
+                <div class="tel-val signal">-93.8%</div>
+                <div class="tel-lbl">RTT no Lab QoS</div>
+              </div>
+              <div class="tel-cell">
+                <div class="tel-val">0.00%</div>
+                <div class="tel-lbl">Perda de Pacotes</div>
+              </div>
+            </div>
+          </div>
 
-              <div class="terminal-card" aria-label="Terminal interativo da Ana Peixoto">
-                <div class="terminal-bar">
-                  <div class="terminal-dots" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <span>ana@ifba-sdn: ~/portfolio</span>
-                  <span>OpenFlow 1.3</span>
-                </div>
-                <div class="terminal-body" id="terminal-output" aria-live="polite"></div>
-                <div class="terminal-input-row">
-                  <span class="t-prompt">$</span>
-                  <input
-                    type="text"
-                    id="terminal-input"
-                    placeholder="Digite um comando (ex: help, sdn status, ping educacao)..."
-                    autocomplete="off"
-                    aria-label="Campo de comando do terminal"
-                  >
-                </div>
-                <div class="terminal-chips">
-                  <button class="term-chip" type="button" data-cmd="whoami">whoami</button>
-                  <button class="term-chip" type="button" data-cmd="sdn status">sdn status</button>
-                  <button class="term-chip" type="button" data-cmd="ping educacao">ping educacao</button>
-                  <button class="term-chip" type="button" data-cmd="projetos">projetos</button>
-                  <button class="term-chip" type="button" data-cmd="livros">livros</button>
-                  <button class="term-chip" type="button" data-cmd="clear">clear</button>
-                </div>
+          <div class="hero-stage">
+            <div class="hero-stage-bar">
+              <span>FIG. 00 // TOPOLOGIA + CONHECIMENTO</span>
+              <span class="up">● LINK UP 10Gbps</span>
+            </div>
+            <div class="hero-photo-wrap" data-zoom="assets/images/hero-network-edu.jpg" data-cap="Arquitetura de redes e educação inclusiva — visão conceitual do portfólio" data-cursor="AMPLIAR">
+              <img src="assets/images/hero-network-edu.jpg" alt="Visualização artística de enlaces de fibra óptica e topologia SDN conectados a livros e educação">
+            </div>
+            <div class="console-mini">
+              <div class="console-out" id="console-out"></div>
+              <div class="console-in">
+                <span>$&gt;</span>
+                <input type="text" id="console-input" placeholder="digite: whoami, sdn, qos, educacao, livros..." autocomplete="off" aria-label="Console interativo">
+              </div>
+              <div class="console-cmds">
+                <button class="cmd-pill" type="button" data-cmd="whoami">whoami</button>
+                <button class="cmd-pill" type="button" data-cmd="sdn">sdn</button>
+                <button class="cmd-pill" type="button" data-cmd="qos">qos</button>
+                <button class="cmd-pill" type="button" data-cmd="educacao">educacao</button>
+                <button class="cmd-pill" type="button" data-cmd="livros">livros</button>
+                <button class="cmd-pill" type="button" data-cmd="clear">clear</button>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ================================================================
-           01. SOBRE MIM & MANIFESTO
-           ================================================================ -->
-      <section id="sobre" class="block">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-eyebrow"><span class="dot"></span> 01 · Identidade &amp; Propósito</span>
-            <h2 class="section-title">Entre o <span class="grad-text">núcleo da rede</span> e a <span class="grad-text">sala de aula</span></h2>
-            <p class="section-subtitle">
-              Infraestrutura sólida só faz sentido quando amplia o acesso ao conhecimento e inclui todas as pessoas.
+    <!-- ================================================================
+         MARQUEE CINÉTICO REATIVO AO SCROLL
+         ================================================================ -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track">
+        <div class="marquee-item">
+          <span>Hybrid SDN</span><span class="marquee-sep"></span>
+          <em>Pedagogia da Autonomia</em><span class="marquee-sep"></span>
+          <span>QoS LLQ/CBWFQ</span><span class="marquee-sep"></span>
+          <em>Acessibilidade WCAG</em><span class="marquee-sep"></span>
+          <span>Snort IPS Inline</span><span class="marquee-sep"></span>
+          <em>IFBA Campus SAJ</em><span class="marquee-sep"></span>
+          <span>Design Centrado no Usuário</span><span class="marquee-sep"></span>
+        </div>
+        <div class="marquee-item">
+          <span>Hybrid SDN</span><span class="marquee-sep"></span>
+          <em>Pedagogia da Autonomia</em><span class="marquee-sep"></span>
+          <span>QoS LLQ/CBWFQ</span><span class="marquee-sep"></span>
+          <em>Acessibilidade WCAG</em><span class="marquee-sep"></span>
+          <span>Snort IPS Inline</span><span class="marquee-sep"></span>
+          <em>IFBA Campus SAJ</em><span class="marquee-sep"></span>
+          <span>Design Centrado no Usuário</span><span class="marquee-sep"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         01. SOBRE & ÁREAS DE INTERESSE
+         ================================================================ -->
+    <section id="sobre" class="band">
+      <div class="wrap">
+        <div class="sec-meta sec-reveal">
+          <span><strong>01</strong> // PERFIL &amp; INTERESSES</span>
+          <span>ENGENHARIA DE REDES + EDUCAÇÃO</span>
+        </div>
+
+        <div class="sobre-layout">
+          <div class="sec-reveal">
+            <p class="editorial-lead">
+              Tecnologia sem empatia é só <span>ruído</span>. Design sem propósito é só <span>decoração</span>.
             </p>
-          </div>
-
-          <div class="sobre-grid">
-            <div class="glass-card sobre-story reveal">
+            <div class="editorial-body">
               <p>
-                Sou <strong>Ana Peixoto</strong>, da Bahia, estudante de <strong>Tecnologia em Redes de Computadores no IFBA (Campus Santo Antônio de Jesus)</strong>.
-                Minha trajetória une duas paixões que se retroalimentam: <strong>engenharia de redes moderna</strong> — com foco em SDN, QoS e segurança perimetral — e <strong>tecnologia aplicada à educação inclusiva</strong>.
+                Estudante de <strong>Tecnologia em Redes de Computadores no IFBA (Santo Antônio de Jesus, Bahia)</strong>, construo minha trajetória conectando rigor técnico em infraestrutura com sensibilidade pedagógica e inclusão digital.
               </p>
               <p>
-                No IFBA, além de pesquisas técnicas, simulações estatísticas e dossiês científicos em norma ABNT, atuo diretamente na comunidade acadêmica por meio de <strong>monitoria, voluntariado de permanência e êxito (SOUPARÇA)</strong> e organização de eventos de Ciência e Tecnologia.
+                Da simulação estatística de tráfego com <strong>QoS</strong> e migração <strong>Hybrid SDN com OpenDaylight</strong> até o desenvolvimento de plataformas acessíveis sob diretrizes <strong>WCAG</strong>, meu objetivo é que cada protocolo e cada tela ampliem o acesso ao conhecimento.
               </p>
+            </div>
+          </div>
+
+          <div class="spec-sheet sec-reveal">
+            <div class="spec-row">
+              <span class="spec-key">Nome</span>
+              <span class="spec-val">Ana Beatriz Moreira Peixoto</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Base</span>
+              <span class="spec-val">Bahia, Brasil · IFBA Campus SAJ</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Núcleo</span>
+              <span class="spec-val">SDN (OpenFlow 1.3), QoS, Segurança IPS, Mininet, Packet Tracer</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Educação</span>
+              <span class="spec-val">Educação Inclusiva, WCAG, Neurociência, SOUPARÇA, Acolhimento</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Stack</span>
+              <span class="spec-val">Python, C/C++/C#, JavaScript, PHP, Figma, Docker, Agentes de IA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="matrix-grid">
+          <article class="matrix-cell">
+            <div class="matrix-head">
+              <span class="matrix-num">INT // 01</span>
+              <svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><line x1="7" y1="7" x2="7.01" y2="7"/><line x1="7" y1="17" x2="7.01" y2="17"/><line x1="12" y1="10" x2="12" y2="14"/></svg>
+            </div>
+            <h3>SDN &amp; Redes Programáveis</h3>
+            <p>Desacoplamento de controle e dados, interoperabilidade híbrida com legado e recuperação automática contra falhas em campi públicos.</p>
+            <div class="mono-tags"><span class="mono-tag">OpenDaylight</span><span class="mono-tag">OpenFlow 1.3</span><span class="mono-tag">Mininet</span><span class="mono-tag">NETCONF</span></div>
+          </article>
+
+          <article class="matrix-cell">
+            <div class="matrix-head">
+              <span class="matrix-num">INT // 02</span>
+              <svg class="svg-ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3>Educação Inclusiva &amp; WCAG</h3>
+            <p>Plataformas educacionais compatíveis com tecnologias assistivas, escuta ativa e estratégias de permanência estudantil.</p>
+            <div class="mono-tags"><span class="mono-tag">WCAG 2.1</span><span class="mono-tag">EdTech</span><span class="mono-tag">Inclusão Digital</span><span class="mono-tag">Extensão</span></div>
+          </article>
+
+          <article class="matrix-cell">
+            <div class="matrix-head">
+              <span class="matrix-num">INT // 03</span>
+              <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Defesa em Profundidade</h3>
+            <p>Segurança em camadas com firewall de política DROP, proxy autenticado, IPS inline em tempo real e telemetria via painel web.</p>
+            <div class="mono-tags"><span class="mono-tag">Snort IPS</span><span class="mono-tag">iptables</span><span class="mono-tag">Squid</span><span class="mono-tag">Pentest</span></div>
+          </article>
+
+          <article class="matrix-cell">
+            <div class="matrix-head">
+              <span class="matrix-num">INT // 04</span>
+              <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>QoS &amp; Engenharia de Tráfego</h3>
+            <p>Priorização determinística de fluxos críticos, segmentação VLAN e validação científica com 30 rodadas estatísticas.</p>
+            <div class="mono-tags"><span class="mono-tag">CBWFQ/LLQ</span><span class="mono-tag">VLANs</span><span class="mono-tag">Packet Tracer</span><span class="mono-tag">Python</span></div>
+          </article>
+
+          <article class="matrix-cell">
+            <div class="matrix-head">
+              <span class="matrix-num">INT // 05</span>
+              <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+            </div>
+            <h3>UX/UI &amp; Neurociência</h3>
+            <p>Interfaces guiadas pela cognição humana e neurociência do desenvolvimento — clareza visual, baixa carga cognitiva e intenção.</p>
+            <div class="mono-tags"><span class="mono-tag">Figma</span><span class="mono-tag">UX Research</span><span class="mono-tag">Neurociência</span><span class="mono-tag">Ilustração</span></div>
+          </article>
+
+          <article class="matrix-cell">
+            <div class="matrix-head">
+              <span class="matrix-num">INT // 06</span>
+              <svg class="svg-ico" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h3>IA Aplicada &amp; Automação</h3>
+            <p>Agentes de IA generativa para pesquisa científica, automação de rotinas acadêmicas e práticas de Green Software.</p>
+            <div class="mono-tags"><span class="mono-tag">Agentes IA</span><span class="mono-tag">IA Generativa</span><span class="mono-tag">Green Software</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         02. PROJETOS — SHOWCASE EDITORIAL ASSIMÉTRICO
+         ================================================================ -->
+    <section id="projetos" class="band">
+      <div class="wrap">
+        <div class="sec-meta sec-reveal">
+          <span><strong>02</strong> // PROJETOS &amp; PESQUISA</span>
+          <span>LABORATÓRIOS REAIS + CÓDIGO + ABNT</span>
+        </div>
+
+        <h2 class="display-h2 sec-reveal">Cases que <em>provam</em><br>em números e código.</h2>
+
+        <div class="filter-strip sec-reveal">
+          <button class="f-tab active" type="button" data-fgroup="cases" data-f="all">Todos [06]</button>
+          <button class="f-tab" type="button" data-fgroup="cases" data-f="redes">Redes &amp; SDN</button>
+          <button class="f-tab" type="button" data-fgroup="cases" data-f="seguranca">Segurança IPS</button>
+          <button class="f-tab" type="button" data-fgroup="cases" data-f="educacao">Educação &amp; WCAG</button>
+          <button class="f-tab" type="button" data-fgroup="cases" data-f="ferramentas">Ferramentas &amp; IA</button>
+        </div>
+
+        <div class="cases-stack">
+          <!-- CASE 01 -->
+          <article class="case-row" data-cat="redes">
+            <div class="case-visual">
+              <div class="case-visual-head">
+                <span>FIG. 01 // RTT MÉDIO DOS CAIXAS (IC 95%)</span>
+                <span>30 RODADAS INDEPENDENTES</span>
+              </div>
+              <div class="case-img-box" data-zoom="assets/diagrams/qos-rtt-caixas.png" data-cap="Retail QoS WAN Simulation — Redução de 93.8% no RTT dos caixas PDV (311.89ms para 19.26ms)" data-cursor="AMPLIAR">
+                <img src="assets/diagrams/qos-rtt-caixas.png" alt="Gráfico científico de RTT comparando FIFO vs VLANs + QoS LLQ/CBWFQ">
+              </div>
+              <div class="case-thumbs">
+                <img class="case-thumb" src="assets/diagrams/qos-perda-pacotes.png" alt="Gráfico de perda de pacotes" data-zoom="assets/diagrams/qos-perda-pacotes.png" data-cap="Eliminação total da perda de pacotes (3.35% para 0.00%)" data-cursor="AMPLIAR">
+                <img class="case-thumb" src="assets/diagrams/qos-jitter-cameras.png" alt="Gráfico de jitter nas câmeras IP" data-zoom="assets/diagrams/qos-jitter-cameras.png" data-cap="Redução de 90.6% no jitter das 10 câmeras IP (6.37ms para 0.60ms)" data-cursor="AMPLIAR">
+              </div>
+            </div>
+            <div class="case-info sec-reveal">
+              <div class="case-index">CASE 01 // ENGENHARIA DE TRÁFEGO &amp; SIMULAÇÃO</div>
+              <h3>Retail QoS WAN Simulation — FIFO vs. VLANs + CBWFQ/LLQ</h3>
               <p>
-                Busco formação contínua em <strong>Design Centrado no Usuário (UX/UI)</strong>, <strong>Neurociência do Desenvolvimento</strong> e <strong>Inteligência Artificial</strong> porque acredito que interfaces acessíveis (WCAG) e redes bem projetadas são pontes reais de transformação social.
+                Estudo de desempenho em varejo farmacêutico estabilizando caixas TEF/NFC-e e 10 câmeras IP em enlace WAN de 50 Mbps compartilhado com Wi-Fi público — sem aumentar o custo do link. Inclui simulador estocástico em Python, topologia Cisco Packet Tracer e artigo em norma ABNT.
               </p>
-              <blockquote class="manifesto-quote">
-                "Tecnologia sem empatia é só ruído. Design sem propósito é só decoração."
-              </blockquote>
-            </div>
-
-            <div class="sobre-cards reveal">
-              <div class="glass-card info-mini" data-tilt>
-                <div class="info-mini-icon">🎓</div>
-                <div class="info-mini-label">Graduação</div>
-                <div class="info-mini-val">Redes de Computadores</div>
-                <div class="info-mini-sub">IFBA — Campus Santo Antônio de Jesus, BA</div>
+              <div class="kpi-strip">
+                <span class="kpi-box">RTT -93.8% (19.26ms)</span>
+                <span class="kpi-box">PERDA 0.00%</span>
+                <span class="kpi-box">JITTER -90.6%</span>
               </div>
-              <div class="glass-card info-mini" data-tilt>
-                <div class="info-mini-icon">🌐</div>
-                <div class="info-mini-label">Foco Técnico</div>
-                <div class="info-mini-val">SDN, QoS &amp; IPS</div>
-                <div class="info-mini-sub">OpenDaylight, Mininet, Packet Tracer, Snort, iptables</div>
+              <div class="mono-tags">
+                <span class="mono-tag">VLANs</span><span class="mono-tag">QoS LLQ/CBWFQ</span><span class="mono-tag">Python</span><span class="mono-tag">Packet Tracer</span><span class="mono-tag">ABNT</span>
               </div>
-              <div class="glass-card info-mini" data-tilt>
-                <div class="info-mini-icon">♿</div>
-                <div class="info-mini-label">Foco Educacional</div>
-                <div class="info-mini-val">Inclusão &amp; WCAG</div>
-                <div class="info-mini-sub">Plataformas acessíveis, escuta ativa e neurociência</div>
-              </div>
-              <div class="glass-card info-mini" data-tilt>
-                <div class="info-mini-icon">🤖</div>
-                <div class="info-mini-label">Stack &amp; Criatividade</div>
-                <div class="info-mini-val">Código, UX &amp; IA</div>
-                <div class="info-mini-sub">Python, C/C++/C#, JS, PHP, Figma, Agentes de IA</div>
+              <div class="case-links">
+                <a class="link-arrow" href="https://github.com/anapeixotooficial" target="_blank" rel="noopener" data-cursor="ABRIR">Ver no GitHub ↗</a>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </article>
 
-      <!-- ================================================================
-           02. ÁREAS DE INTERESSE
-           ================================================================ -->
-      <section id="interesses" class="block">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-eyebrow"><span class="dot"></span> 02 · Ecossistema de Conhecimento</span>
-            <h2 class="section-title">Minhas <span class="grad-text">Áreas de Interesse</span></h2>
-            <p class="section-subtitle">
-              Onde minha curiosidade técnica encontra o impacto humano e educacional.
-            </p>
-          </div>
-
-          <div class="interests-grid">
-            <article class="glass-card interest-card reveal" data-tilt data-accent="cyan">
-              <div class="interest-icon">🔀</div>
-              <h3 class="interest-title">SDN &amp; Redes Programáveis</h3>
-              <p class="interest-desc">
-                Separação entre planos de controle e dados, migração híbrida em campi públicos, failover automatizado e controle centralizado.
-              </p>
-              <div class="tag-row">
-                <span class="tag">OpenDaylight</span>
-                <span class="tag">OpenFlow 1.3</span>
-                <span class="tag">Mininet</span>
-                <span class="tag">NETCONF</span>
+          <!-- CASE 02 -->
+          <article class="case-row reverse" data-cat="redes educacao">
+            <div class="case-visual">
+              <div class="case-visual-head">
+                <span>FIG. 02 // ARQUITETURA HYBRID SDN CAMPUS</span>
+                <span>OPENDAYLIGHT + MININET</span>
               </div>
-            </article>
-
-            <article class="glass-card interest-card reveal" data-tilt data-accent="amber">
-              <div class="interest-icon">📚</div>
-              <h3 class="interest-title">Educação Inclusiva &amp; EdTech</h3>
-              <p class="interest-desc">
-                Criação de ambientes digitais de aprendizagem com acessibilidade nativa (WCAG), permanência estudantil e tecnologia assistiva.
-              </p>
-              <div class="tag-row">
-                <span class="tag">WCAG 2.1</span>
-                <span class="tag">Acessibilidade</span>
-                <span class="tag">Pedagogia Digital</span>
-                <span class="tag">Extensão</span>
-              </div>
-            </article>
-
-            <article class="glass-card interest-card reveal" data-tilt data-accent="violet">
-              <div class="interest-icon">🛡️</div>
-              <h3 class="interest-title">Segurança &amp; Defesa em Profundidade</h3>
-              <p class="interest-desc">
-                Arquiteturas multicamadas com firewall perimetral, proxy autenticado, IPS inline em tempo real e monitoramento via dashboards.
-              </p>
-              <div class="tag-row">
-                <span class="tag">Snort IPS</span>
-                <span class="tag">iptables</span>
-                <span class="tag">Squid Proxy</span>
-                <span class="tag">Pentest</span>
-              </div>
-            </article>
-
-            <article class="glass-card interest-card reveal" data-tilt data-accent="emerald">
-              <div class="interest-icon">📊</div>
-              <h3 class="interest-title">QoS &amp; Simulação de Redes</h3>
-              <p class="interest-desc">
-                Engenharia de tráfego, priorização de serviços críticos (CBWFQ/LLQ), segmentação por VLANs e avaliação estatística reproduzível.
-              </p>
-              <div class="tag-row">
-                <span class="tag">VLANs</span>
-                <span class="tag">CBWFQ / LLQ</span>
-                <span class="tag">Packet Tracer</span>
-                <span class="tag">Python</span>
-              </div>
-            </article>
-
-            <article class="glass-card interest-card reveal" data-tilt data-accent="amber">
-              <div class="interest-icon">🎨</div>
-              <h3 class="interest-title">UX/UI Design &amp; Neurociência</h3>
-              <p class="interest-desc">
-                Design centrado no usuário aliado à neurociência do desenvolvimento para criar interfaces claras, empáticas e cognitivamente leves.
-              </p>
-              <div class="tag-row">
-                <span class="tag">Figma</span>
-                <span class="tag">UX Research</span>
-                <span class="tag">Neurociência</span>
-                <span class="tag">Ilustração</span>
-              </div>
-            </article>
-
-            <article class="glass-card interest-card reveal" data-tilt data-accent="violet">
-              <div class="interest-icon">🤖</div>
-              <h3 class="interest-title">Inteligência Artificial &amp; Automação</h3>
-              <p class="interest-desc">
-                Agentes de IA generativa, automação de fluxos de pesquisa científica e desenvolvimento sustentável (Green Software).
-              </p>
-              <div class="tag-row">
-                <span class="tag">IA Generativa</span>
-                <span class="tag">Agentes IA</span>
-                <span class="tag">Green Software</span>
-                <span class="tag">Automação</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           03. PROJETOS EM DESTAQUE (COM DIAGRAMAS REAIS + LIGHTBOX)
-           ================================================================ -->
-      <section id="projetos" class="block">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-eyebrow"><span class="dot"></span> 03 · Engenharia &amp; Impacto Real</span>
-            <h2 class="section-title">Projetos em <span class="grad-text">Destaque</span></h2>
-            <p class="section-subtitle">
-              Pesquisas científicas com gráficos reais, laboratórios executáveis de Redes e plataformas educacionais acessíveis. Clique em qualquer imagem para ampliar.
-            </p>
-          </div>
-
-          <div class="filter-bar reveal" role="tablist" aria-label="Filtrar projetos por área">
-            <button class="filter-btn active" type="button" data-filter-group="projects" data-filter="all">Todos (6)</button>
-            <button class="filter-btn" type="button" data-filter-group="projects" data-filter="redes">Redes &amp; SDN</button>
-            <button class="filter-btn" type="button" data-filter-group="projects" data-filter="seguranca">Segurança IPS</button>
-            <button class="filter-btn" type="button" data-filter-group="projects" data-filter="educacao">Educação &amp; WCAG</button>
-            <button class="filter-btn" type="button" data-filter-group="projects" data-filter="ferramentas">Ferramentas &amp; IA</button>
-          </div>
-
-          <div class="projects-grid">
-            <!-- Projeto 1: QoS -->
-            <article class="glass-card project-card reveal" data-category="redes">
-              <div class="project-media contain-img" data-lightbox="assets/diagrams/qos-rtt-caixas.png" data-caption="Retail QoS WAN Simulation — Comparativo de RTT dos Caixas (30 rodadas, IC 95%)">
-                <img src="assets/diagrams/qos-rtt-caixas.png" alt="Gráfico científico comparando RTT de rede plana FIFO vs VLANs + QoS LLQ/CBWFQ">
-                <span class="media-badge">Simulação · 30 Rodadas</span>
-                <span class="zoom-hint">🔍 Ampliar gráfico</span>
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">Retail QoS WAN Simulation — FIFO vs. VLANs + CBWFQ/LLQ</h3>
-                <p class="project-desc">
-                  Estudo de engenharia de redes em varejo farmacêutico estabilizando caixas (TEF/NFC-e) e 10 câmeras IP em enlace WAN de 50 Mbps compartilhado com Wi-Fi público — sem aumentar o custo do link. Inclui simulador Python, topologia Packet Tracer e artigo ABNT.
-                </p>
-                <div class="project-kpis">
-                  <span class="kpi-pill">-93.8% RTT Caixas</span>
-                  <span class="kpi-pill">0.00% Perda de Pacotes</span>
-                  <span class="kpi-pill">-90.6% Jitter CFTV</span>
-                </div>
-                <div class="mini-gallery" aria-label="Mais gráficos deste projeto">
-                  <img class="mini-thumb" src="assets/diagrams/qos-perda-pacotes.png" alt="Gráfico de perda de pacotes" data-lightbox="assets/diagrams/qos-perda-pacotes.png" data-caption="QoS Varejo Farmacêutico — Eliminação completa da perda de pacotes (3.35% para 0.00%)">
-                  <img class="mini-thumb" src="assets/diagrams/qos-jitter-cameras.png" alt="Gráfico de jitter nas câmeras IP" data-lightbox="assets/diagrams/qos-jitter-cameras.png" data-caption="QoS Varejo Farmacêutico — Redução de 90.6% no jitter das 10 câmeras IP">
-                </div>
-                <div class="project-footer">
-                  <div class="tag-row">
-                    <span class="tag">QoS LLQ/CBWFQ</span>
-                    <span class="tag">Python</span>
-                    <span class="tag">Packet Tracer</span>
-                  </div>
-                  <a class="project-link" href="https://github.com/anapeixotooficial" target="_blank" rel="noopener">Ver no GitHub →</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Projeto 2: Hybrid SDN IFBA -->
-            <article class="glass-card project-card reveal" data-category="redes educacao">
-              <div class="project-media contain-img" data-lightbox="assets/diagrams/sdn-campus-ifba.png" data-caption="Arquitetura Hybrid SDN com OpenDaylight e Mininet proposta para o Campus IFBA-SAJ">
-                <img src="assets/diagrams/sdn-campus-ifba.png" alt="Diagrama da arquitetura Hybrid SDN com OpenDaylight para o Campus IFBA">
-                <span class="media-badge">SDN · OpenFlow 1.3</span>
-                <span class="zoom-hint">🔍 Ampliar arquitetura</span>
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">Campus Hybrid SDN — OpenDaylight &amp; Mininet (IFBA SAJ)</h3>
-                <p class="project-desc">
-                  Diagnóstico real da infraestrutura do campus e proposta de migração gradual para Redes Definidas por Software Híbridas com OpenDaylight (OpenFlow 1.3 + NETCONF), eliminando ponto único de falha no servidor principal com topologia executável e failover automatizado em Mininet.
-                </p>
-                <div class="project-kpis">
-                  <span class="kpi-pill">Failover Automatizado</span>
-                  <span class="kpi-pill">OpenDaylight + NETCONF</span>
-                  <span class="kpi-pill">Mininet Python</span>
-                </div>
-                <div class="project-footer">
-                  <div class="tag-row">
-                    <span class="tag">Hybrid SDN</span>
-                    <span class="tag">OpenFlow 1.3</span>
-                    <span class="tag">IFBA-SAJ</span>
-                  </div>
-                  <a class="project-link" href="https://github.com/anapeixotooficial" target="_blank" rel="noopener">Ver no GitHub →</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Projeto 3: Defesa em Profundidade -->
-            <article class="glass-card project-card reveal" data-category="redes seguranca">
-              <div class="project-media contain-img" data-lightbox="assets/diagrams/ips-defesa-profundidade.png" data-caption="Arquitetura de Defesa em Profundidade: iptables + Squid + Snort IPS Inline + Web GUI PHP">
-                <img src="assets/diagrams/ips-defesa-profundidade.png" alt="Diagrama arquitetural de Defesa em Profundidade com Firewall, Proxy e Snort IPS">
-                <span class="media-badge">CyberSec · IPS Inline</span>
-                <span class="zoom-hint">🔍 Ampliar diagrama</span>
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">Defense-in-Depth IPS Lab — iptables + Squid + Snort + PHP GUI</h3>
-                <p class="project-desc">
-                  Arquitetura 100% open-source integrando firewall perimetral (política DROP + proteção SYN Flood), proxy web autenticado com ACLs, prevenção de intrusões inline via Snort/NFQueue e dashboard web autoral em PHP com API JSON ao vivo e Docker Compose.
-                </p>
-                <div class="project-kpis">
-                  <span class="kpi-pill">Bloqueio Ativo Inline</span>
-                  <span class="kpi-pill">Dashboard PHP + API JSON</span>
-                  <span class="kpi-pill">Docker Ready</span>
-                </div>
-                <div class="project-footer">
-                  <div class="tag-row">
-                    <span class="tag">Snort IPS</span>
-                    <span class="tag">iptables</span>
-                    <span class="tag">Squid</span>
-                    <span class="tag">PHP</span>
-                  </div>
-                  <a class="project-link" href="https://github.com/anapeixotooficial" target="_blank" rel="noopener">Ver no GitHub →</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Projeto 4: Plataforma-Redes WCAG -->
-            <article class="glass-card project-card reveal" data-category="educacao redes">
-              <div class="project-media" data-lightbox="assets/images/project-wcag-redes.jpg" data-caption="Plataforma-Redes — Ensino de Redes de Computadores orientado a Acessibilidade WCAG">
-                <img src="assets/images/project-wcag-redes.jpg" alt="Ilustração isométrica de plataforma acessível de ensino de Redes de Computadores com recursos WCAG">
-                <span class="media-badge">EdTech · WCAG</span>
-                <span class="zoom-hint">🔍 Ampliar ilustração</span>
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">Plataforma-Redes — Ensino Acessível de Redes (WCAG)</h3>
-                <p class="project-desc">
-                  Plataforma web de acessibilidade desenvolvida para o ensino de Redes de Computadores com foco em inclusão digital. Estruturada para oferecer compatibilidade total com tecnologias assistivas, alto contraste e navegação intuitiva para pessoas com deficiência.
-                </p>
-                <div class="project-kpis">
-                  <span class="kpi-pill">Diretrizes WCAG</span>
-                  <span class="kpi-pill">Tecnologia Assistiva</span>
-                  <span class="kpi-pill">UX Inclusivo</span>
-                </div>
-                <div class="project-footer">
-                  <div class="tag-row">
-                    <span class="tag">Acessibilidade</span>
-                    <span class="tag">WCAG</span>
-                    <span class="tag">UX/UI</span>
-                    <span class="tag">Educação</span>
-                  </div>
-                  <a class="project-link" href="https://github.com/anapeixotooficial/Plataforma-Redes" target="_blank" rel="noopener">Repositório →</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Projeto 5: BatToExe-Converter-GUI -->
-            <article class="glass-card project-card reveal" data-category="ferramentas">
-              <div class="project-media" data-lightbox="assets/images/hero-network-edu.jpg" data-caption="BatToExe-Converter-GUI — Conversor gráfico nativo Windows sem dependências externas">
-                <img src="assets/images/hero-network-edu.jpg" alt="Visualização tecnológica representando ferramentas desktop e automação">
-                <span class="media-badge">Windows GUI · Open Source</span>
-                <span class="zoom-hint">🔍 Ampliar</span>
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">BatToExe Converter GUI</h3>
-                <p class="project-desc">
-                  Ferramenta gráfica leve e zero-dependência para Windows que converte scripts <code>.BAT</code> em executáveis nativos <code>.EXE</code> usando C# e PowerShell — projetada para democratizar a distribuição de automações para usuários não técnicos.
-                </p>
-                <div class="project-kpis">
-                  <span class="kpi-pill">Zero Dependências</span>
-                  <span class="kpi-pill">C# &amp; PowerShell</span>
-                </div>
-                <div class="project-footer">
-                  <div class="tag-row">
-                    <span class="tag">C#</span>
-                    <span class="tag">PowerShell</span>
-                    <span class="tag">Windows GUI</span>
-                  </div>
-                  <a class="project-link" href="https://github.com/anapeixotooficial/BatToExe-Converter-GUI" target="_blank" rel="noopener">Repositório →</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Projeto 6: Plataforma Escolar & Agentes de IA -->
-            <article class="glass-card project-card reveal" data-category="educacao ferramentas">
-              <div class="project-media" data-lightbox="assets/images/action-community-edu.jpg" data-caption="Plataforma Escolar &amp; Agentes de IA aplicados à organização educacional e pesquisa">
-                <img src="assets/images/action-community-edu.jpg" alt="Estudantes colaborando com tecnologia educacional e agentes de IA">
-                <span class="media-badge">IA &amp; Educação</span>
-                <span class="zoom-hint">🔍 Ampliar</span>
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">Plataforma Escolar &amp; Agentes de IA para Pesquisa</h3>
-                <p class="project-desc">
-                  Prototipagem de sistemas escolares e agentes de IA generativa aplicados à automação de tarefas cognitivas, revisão bibliográfica e apoio à rotina acadêmica — aproximando inteligência artificial prática do cotidiano estudantil.
-                </p>
-                <div class="project-kpis">
-                  <span class="kpi-pill">Agentes de IA</span>
-                  <span class="kpi-pill">Pesquisa Científica</span>
-                </div>
-                <div class="project-footer">
-                  <div class="tag-row">
-                    <span class="tag">IA Generativa</span>
-                    <span class="tag">EdTech</span>
-                    <span class="tag">Automação</span>
-                  </div>
-                  <a class="project-link" href="https://github.com/anapeixotooficial/plataforma-escolar" target="_blank" rel="noopener">Repositório →</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           04. AÇÕES DE IMPACTO & EXTENSÃO
-           ================================================================ -->
-      <section id="acoes" class="block">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-eyebrow"><span class="dot"></span> 04 · Comunidade, Ensino &amp; Extensão</span>
-            <h2 class="section-title">Ações que <span class="grad-text">Transformam</span></h2>
-            <p class="section-subtitle">
-              A tecnologia ganha sentido quando sai dos laboratórios e fortalece pessoas, turmas e comunidades.
-            </p>
-          </div>
-
-          <div class="actions-showcase">
-            <div class="actions-hero-photo reveal">
-              <img
-                src="assets/images/action-community-edu.jpg"
-                alt="Ilustração vibrante de oficinas de tecnologia inclusiva, acolhimento estudantil e mentoria universitária no Brasil"
-                data-lightbox="assets/images/action-community-edu.jpg"
-                data-caption="Comunidade acadêmica, inclusão digital e protagonismo estudantil no IFBA SAJ"
-              >
-              <div class="actions-caption">
-                <strong>230h+ em Extensão, Voluntariado &amp; Eventos</strong>
-                <span>IFBA — Campus Santo Antônio de Jesus · Bahia</span>
+              <div class="case-img-box" data-zoom="assets/diagrams/sdn-campus-ifba.png" data-cap="Proposta Hybrid SDN com OpenDaylight (OpenFlow 1.3 + NETCONF) e failover automatizado para o IFBA Campus SAJ" data-cursor="AMPLIAR">
+                <img src="assets/diagrams/sdn-campus-ifba.png" alt="Diagrama da arquitetura Hybrid SDN proposta para o Campus IFBA-SAJ">
               </div>
             </div>
-
-            <div class="actions-list">
-              <article class="glass-card action-item reveal" data-tilt>
-                <div class="action-hours">120h<small>3 edições</small></div>
-                <div>
-                  <h3>Comissão de Acolhimento IFBA (2024.1 · 2024.2 · 2025.1)</h3>
-                  <p>
-                    Organização e recepção de novos estudantes no campus, promovendo integração acadêmica, pertencimento e orientação prática desde o primeiro dia de aula.
-                  </p>
-                  <div class="tag-row">
-                    <span class="tag">Liderança Comunitária</span>
-                    <span class="tag">Eventos C&amp;T</span>
-                    <span class="tag">IFBA SAJ</span>
-                  </div>
-                </div>
-              </article>
-
-              <article class="glass-card action-item reveal" data-tilt>
-                <div class="action-hours">90h<small>Voluntária</small></div>
-                <div>
-                  <h3>Voluntariado SOUPARÇA — Permanência e Êxito</h3>
-                  <p>
-                    Projeto de ensino dedicado ao acompanhamento pedagógico de estudantes em risco de evasão, fortalecendo redes de apoio e aprendizagem colaborativa.
-                  </p>
-                  <div class="tag-row">
-                    <span class="tag">Educação Inclusiva</span>
-                    <span class="tag">Apoio Pedagógico</span>
-                    <span class="tag">Permanência</span>
-                  </div>
-                </div>
-              </article>
-
-              <article class="glass-card action-item reveal" data-tilt>
-                <div class="action-hours">20h+<small>Oficinas</small></div>
-                <div>
-                  <h3>Workshop "Tecendo o Futuro: Redes Digitais" &amp; Internet na Prática</h3>
-                  <p>
-                    Vivências práticas desmistificando infraestrutura de redes, roteadores e internet para estudantes e comunidade, aproximando teoria e prática.
-                  </p>
-                  <div class="tag-row">
-                    <span class="tag">Redes Digitais</span>
-                    <span class="tag">Divulgação Científica</span>
-                    <span class="tag">Acolhimento XIII</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           05. CERTIFICADOS MAIS IMPORTANTES
-           ================================================================ -->
-      <section id="certificados" class="block">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-eyebrow"><span class="dot"></span> 05 · Formação Contínua</span>
-            <h2 class="section-title">Certificados <span class="grad-text">Principais</span></h2>
-            <p class="section-subtitle">
-              Mais de 450 horas acumuladas entre IFBA, PUCRS, Fundação Bradesco, DAXUS e DIO — equilibrando redes, educação inclusiva, UX/UI e IA.
-            </p>
-          </div>
-
-          <div class="filter-bar reveal" role="tablist" aria-label="Filtrar certificados por trilha">
-            <button class="filter-btn active" type="button" data-filter-group="certs" data-filter="all">Todos</button>
-            <button class="filter-btn" type="button" data-filter-group="certs" data-filter="redes">Redes &amp; TI</button>
-            <button class="filter-btn" type="button" data-filter-group="certs" data-filter="educacao">Educação &amp; Inclusão</button>
-            <button class="filter-btn" type="button" data-filter-group="certs" data-filter="ux">UX/UI &amp; Neurociência</button>
-            <button class="filter-btn" type="button" data-filter-group="certs" data-filter="ia">Inteligência Artificial</button>
-          </div>
-
-          <div class="certs-grid">
-            <article class="glass-card cert-card reveal" data-category="ux" data-tilt>
-              <div class="cert-top">
-                <span class="cert-issuer">PUCRS Extensão</span>
-                <span class="cert-hours">10h</span>
-              </div>
-              <h3 class="cert-title">Design Centrado no Usuário</h3>
-              <p class="cert-desc">Metodologias de UX, escuta ativa, prototipagem centrada nas necessidades reais das pessoas.</p>
-              <div class="cert-bar"><div class="cert-bar-fill" style="--pct: 92%"></div></div>
-            </article>
-
-            <article class="glass-card cert-card reveal" data-category="ux educacao" data-tilt>
-              <div class="cert-top">
-                <span class="cert-issuer">PUCRS Extensão</span>
-                <span class="cert-hours">10h</span>
-              </div>
-              <h3 class="cert-title">Neurociência do Desenvolvimento</h3>
-              <p class="cert-desc">Bases cognitivas da aprendizagem e como diferentes perfis neurológicos interagem com o conhecimento.</p>
-              <div class="cert-bar"><div class="cert-bar-fill" style="--pct: 90%"></div></div>
-            </article>
-
-            <article class="glass-card cert-card reveal" data-category="educacao" data-tilt>
-              <div class="cert-top">
-                <span class="cert-issuer">Fundação Bradesco</span>
-                <span class="cert-hours">20h</span>
-              </div>
-              <h3 class="cert-title">Educação Inclusiva</h3>
-              <p class="cert-desc">Princípios de acessibilidade pedagógica, equidade educacional e inclusão em ambientes de aprendizagem.</p>
-              <div class="cert-bar"><div class="cert-bar-fill" style="--pct: 96%"></div></div>
-            </article>
-
-            <article class="glass-card cert-card reveal" data-category="redes" data-tilt>
-              <div class="cert-top">
-                <span class="cert-issuer">IFBA SAJ</span>
-                <span class="cert-hours">20h</span>
-              </div>
-              <h3 class="cert-title">Workshop Tecendo o Futuro: Redes Digitais</h3>
-              <p class="cert-desc">Infraestrutura, conectividade e práticas contemporâneas em redes de computadores.</p>
-              <div class="cert-bar"><div class="cert-bar-fill" style="--pct: 94%"></div></div>
-            </article>
-
-            <article class="glass-card cert-card reveal" data-category="ux" data-tilt>
-              <div class="cert-top">
-                <span class="cert-issuer">IFBA SAJ</span>
-                <span class="cert-hours">24h</span>
-              </div>
-              <h3 class="cert-title">Interfaces com Figma (20h) + UX/UI Design (4h)</h3>
-              <p class="cert-desc">Criação de design systems, protótipos interativos e arquitetura de informação focada em usabilidade.</p>
-              <div class="cert-bar"><div class="cert-bar-fill" style="--pct: 95%"></div></div>
-            </article>
-
-            <article class="glass-card cert-card reveal" data-category="ia" data-tilt>
-              <div class="cert-top">
-                <span class="cert-issuer">DAXUS · Dr. Harrson Santana</span>
-                <span class="cert-hours">20h</span>
-              </div>
-              <h3 class="cert-title">Imersão IA na Prática, Agentes de IA &amp; Mini Review</h3>
-              <p class="cert-desc">Trilha completa de IA generativa aplicada (8h), agentes autônomos (6h) e revisão científica com IA (6h).</p>
-              <div class="cert-bar"><div class="cert-bar-fill" style="--pct: 91%"></div></div>
-            </article>
-
-            <article class="glass-card cert-card reveal" data-category="redes" data-tilt>
-              <div class="cert-top">
-                <span class="cert-issuer">Fundação Bradesco</span>
-                <span class="cert-hours">42h</span>
-              </div>
-              <h3 class="cert-title">Projetos de Sistemas de TI (15h), Fundamentos TI (7h) &amp; Excel (20h)</h3>
-              <p class="cert-desc">Base sólida em hardware, software, modelagem de sistemas de TI e análise de dados em planilhas.</p>
-              <div class="cert-bar"><div class="cert-bar-fill" style="--pct: 88%"></div></div>
-            </article>
-
-            <article class="glass-card cert-card reveal" data-category="ia redes" data-tilt>
-              <div class="cert-top">
-                <span class="cert-issuer">DIO &amp; IFBA</span>
-                <span class="cert-hours">15h+</span>
-              </div>
-              <h3 class="cert-title">Green Software (DIO), Pentest, Unity 3D &amp; Texto Acadêmico</h3>
-              <p class="cert-desc">Sustentabilidade em software, introdução a testes de invasão, desenvolvimento 3D e escrita científica.</p>
-              <div class="cert-bar"><div class="cert-bar-fill" style="--pct: 85%"></div></div>
-            </article>
-
-            <article class="glass-card cert-card reveal" data-category="educacao" data-tilt>
-              <div class="cert-top">
-                <span class="cert-issuer">IFBA · Bradesco</span>
-                <span class="cert-hours">220h+</span>
-              </div>
-              <h3 class="cert-title">Acolhimento (120h), SOUPARÇA (90h) &amp; Atendimento ao Público (10h)</h3>
-              <p class="cert-desc">Certificações oficiais de liderança estudantil, voluntariado educacional e comunicação humanizada.</p>
-              <div class="cert-bar"><div class="cert-bar-fill" style="--pct: 100%"></div></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           06. ESTANTE VIVA — LIVROS & PENSADORES
-           ================================================================ -->
-      <section id="livros" class="block">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-eyebrow"><span class="dot"></span> 06 · Repertório Intelectual</span>
-            <h2 class="section-title">Livros &amp; <span class="grad-text">Pensadores</span></h2>
-            <p class="section-subtitle">
-              Referências em Pedagogia, Engenharia de Redes, Design Humano e Computação que moldam meu jeito de pensar tecnologia e educação.
-            </p>
-          </div>
-
-          <div class="books-banner reveal">
-            <img
-              src="assets/images/books-constellation.jpg"
-              alt="Ilustração poética de livros abertos emitindo constelações de fibra óptica e nós de rede"
-              data-lightbox="assets/images/books-constellation.jpg"
-              data-caption="Constelação de Saberes — onde pedagogia crítica e engenharia de redes se encontram"
-            >
-            <div class="books-banner-overlay">
-              <h3>Onde a Pedagogia encontra os Protocolos</h3>
+            <div class="case-info sec-reveal">
+              <div class="case-index">CASE 02 // REDES PROGRAMÁVEIS EM CAMPUS PÚBLICO</div>
+              <h3>Campus Hybrid SDN — OpenDaylight &amp; Mininet (IFBA SAJ)</h3>
               <p>
-                Cada arquitetura de rede que desenho e cada interface acessível que prototipo carrega o diálogo entre livros técnicos clássicos e pensadores da educação libertadora.
+                Diagnóstico real da rede do campus e projeto de migração gradual para SDN Híbrida compatível com orçamento público: elimina o ponto único de falha no servidor principal (Sala 44/GTI), integra equipamentos legados via NETCONF e inclui teste automatizado de failover em Python/Mininet.
               </p>
+              <div class="kpi-strip">
+                <span class="kpi-box">OPENFLOW 1.3</span>
+                <span class="kpi-box">FAILOVER AUTOMÁTICO</span>
+                <span class="kpi-box">INTEROPERÁVEL C/ LEGADO</span>
+              </div>
+              <div class="mono-tags">
+                <span class="mono-tag">Hybrid SDN</span><span class="mono-tag">OpenDaylight</span><span class="mono-tag">Mininet</span><span class="mono-tag">NETCONF</span>
+              </div>
+              <div class="case-links">
+                <a class="link-arrow" href="https://github.com/anapeixotooficial" target="_blank" rel="noopener" data-cursor="ABRIR">Ver no GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 03 -->
+          <article class="case-row" data-cat="redes seguranca">
+            <div class="case-visual">
+              <div class="case-visual-head">
+                <span>FIG. 03 // DEFESA EM PROFUNDIDADE MULTICAMADA</span>
+                <span>IPTABLES · SQUID · SNORT IPS</span>
+              </div>
+              <div class="case-img-box" data-zoom="assets/diagrams/ips-defesa-profundidade.png" data-cap="Laboratório completo de Defesa em Profundidade com Firewall DROP, Proxy autenticado, Snort IPS Inline e Web GUI PHP" data-cursor="AMPLIAR">
+                <img src="assets/diagrams/ips-defesa-profundidade.png" alt="Diagrama arquitetural de Defesa em Profundidade">
+              </div>
+            </div>
+            <div class="case-info sec-reveal">
+              <div class="case-index">CASE 03 // SEGURANÇA PERIMETRAL &amp; OBSERVABILIDADE</div>
+              <h3>Defense-in-Depth IPS Lab + Dashboard PHP em Tempo Real</h3>
+              <p>
+                Arquitetura 100% open-source combinando firewall perimetral (<code>iptables</code> política DROP + anti-SYN Flood), proxy autenticado <code>Squid</code>, prevenção de intrusões inline <code>Snort/NFQueue</code> bloqueando SQLi/scans em tempo real e painel web autoral em PHP com API JSON ao vivo via Docker.
+              </p>
+              <div class="kpi-strip">
+                <span class="kpi-box">DROP INLINE EM TEMPO REAL</span>
+                <span class="kpi-box">API JSON AO VIVO</span>
+                <span class="kpi-box">DOCKER COMPOSE</span>
+              </div>
+              <div class="mono-tags">
+                <span class="mono-tag">Snort IPS</span><span class="mono-tag">iptables</span><span class="mono-tag">Squid</span><span class="mono-tag">PHP</span><span class="mono-tag">Docker</span>
+              </div>
+              <div class="case-links">
+                <a class="link-arrow" href="https://github.com/anapeixotooficial" target="_blank" rel="noopener" data-cursor="ABRIR">Ver no GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 04 -->
+          <article class="case-row reverse" data-cat="educacao redes">
+            <div class="case-visual">
+              <div class="case-visual-head">
+                <span>FIG. 04 // ENSINO DE REDES ORIENTADO A WCAG</span>
+                <span>INCLUSÃO DIGITAL</span>
+              </div>
+              <div class="case-img-box cover dark-bg" data-zoom="assets/images/project-wcag-redes.jpg" data-cap="Plataforma-Redes — Ensino de Redes de Computadores com foco em acessibilidade WCAG e tecnologias assistivas" data-cursor="AMPLIAR">
+                <img src="assets/images/project-wcag-redes.jpg" alt="Ilustração conceitual da Plataforma-Redes acessível">
+              </div>
+            </div>
+            <div class="case-info sec-reveal">
+              <div class="case-index">CASE 04 // EDUCAÇÃO INCLUSIVA &amp; ACESSIBILIDADE</div>
+              <h3>Plataforma-Redes — Ensino Acessível de Redes (WCAG)</h3>
+              <p>
+                Plataforma web construída para ensinar conceitos de Redes de Computadores com acessibilidade nativa desde o primeiro rascunho: navegação por teclado, compatibilidade com leitores de tela, contraste rigoroso e linguagem clara para pessoas com deficiência.
+              </p>
+              <div class="kpi-strip">
+                <span class="kpi-box">DIRETRIZES WCAG</span>
+                <span class="kpi-box">TECNOLOGIA ASSISTIVA</span>
+              </div>
+              <div class="mono-tags">
+                <span class="mono-tag">WCAG</span><span class="mono-tag">UX/UI</span><span class="mono-tag">HTML/CSS/JS</span><span class="mono-tag">Educação</span>
+              </div>
+              <div class="case-links">
+                <a class="link-arrow" href="https://github.com/anapeixotooficial/Plataforma-Redes" target="_blank" rel="noopener" data-cursor="ABRIR">Repositório no GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 05 & 06 (Compactos com mesma linguagem editorial) -->
+          <article class="case-row" data-cat="ferramentas">
+            <div class="case-visual">
+              <div class="case-visual-head">
+                <span>FIG. 05 // ENGENHARIA DESKTOP WINDOWS</span>
+                <span>ZERO DEPENDÊNCIAS</span>
+              </div>
+              <div class="case-img-box cover dark-bg" data-zoom="assets/images/hero-network-edu.jpg" data-cap="BatToExe-Converter-GUI — Conversor gráfico nativo de .BAT para .EXE em C# e PowerShell" data-cursor="AMPLIAR">
+                <img src="assets/images/hero-network-edu.jpg" alt="Ferramenta gráfica Windows de conversão de scripts">
+              </div>
+            </div>
+            <div class="case-info sec-reveal">
+              <div class="case-index">CASE 05 // SOFTWARE OPEN SOURCE</div>
+              <h3>BatToExe Converter GUI</h3>
+              <p>
+                Ferramenta gráfica nativa para Windows sem dependências externas que empacota scripts <code>.BAT</code> em executáveis <code>.EXE</code> clicáveis usando C# e PowerShell — tornando automações acessíveis a qualquer pessoa sem precisar abrir o terminal.
+              </p>
+              <div class="mono-tags">
+                <span class="mono-tag">C#</span><span class="mono-tag">PowerShell</span><span class="mono-tag">Windows GUI</span>
+              </div>
+              <div class="case-links">
+                <a class="link-arrow" href="https://github.com/anapeixotooficial/BatToExe-Converter-GUI" target="_blank" rel="noopener" data-cursor="ABRIR">Repositório no GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-row reverse" data-cat="educacao ferramentas">
+            <div class="case-visual">
+              <div class="case-visual-head">
+                <span>FIG. 06 // PLATAFORMA ESCOLAR &amp; AGENTES IA</span>
+                <span>PESQUISA &amp; ROTINA ACADÊMICA</span>
+              </div>
+              <div class="case-img-box cover dark-bg" data-zoom="assets/images/action-community-edu.jpg" data-cap="Plataforma Escolar e protótipos de Agentes de IA aplicados à educação e pesquisa científica" data-cursor="AMPLIAR">
+                <img src="assets/images/action-community-edu.jpg" alt="Colaboração estudantil com tecnologia educacional">
+              </div>
+            </div>
+            <div class="case-info sec-reveal">
+              <div class="case-index">CASE 06 // EDTECH &amp; INTELIGÊNCIA ARTIFICIAL</div>
+              <h3>Plataforma Escolar &amp; Agentes de IA para Pesquisa</h3>
+              <p>
+                Desenvolvimento de sistemas escolares aliados à prototipagem de agentes de IA generativa para apoio pedagógico, organização de estudos e revisão bibliográfica — levando automação inteligente para o dia a dia acadêmico.
+              </p>
+              <div class="mono-tags">
+                <span class="mono-tag">IA Generativa</span><span class="mono-tag">Agentes IA</span><span class="mono-tag">EdTech</span>
+              </div>
+              <div class="case-links">
+                <a class="link-arrow" href="https://github.com/anapeixotooficial/plataforma-escolar" target="_blank" rel="noopener" data-cursor="ABRIR">Repositório no GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03. AÇÕES DE IMPACTO — STICKY EDITORIAL SPLIT
+         ================================================================ -->
+    <section id="acoes" class="band">
+      <div class="wrap">
+        <div class="sec-meta sec-reveal">
+          <span><strong>03</strong> // AÇÕES, EXTENSÃO &amp; COMUNIDADE</span>
+          <span>230+ HORAS EM PROTAGONISMO ESTUDANTIL</span>
+        </div>
+
+        <h2 class="display-h2 sec-reveal">Tecnologia que <em>sai do papel</em><br>e constrói comunidade.</h2>
+
+        <div class="actions-split">
+          <div class="sticky-frame">
+            <img src="assets/images/action-community-edu.jpg" alt="Oficina universitária inclusiva e acolhimento estudantil" data-zoom="assets/images/action-community-edu.jpg" data-cap="Ações de extensão, acolhimento acadêmico e oficinas práticas de Redes no IFBA SAJ" data-cursor="AMPLIAR">
+            <div class="sticky-meta">
+              <span>IFBA CAMPUS SAJ · BAHIA</span>
+              <span>2024 — 2026</span>
             </div>
           </div>
 
-          <div class="thinkers-grid">
-            <article class="glass-card book-card reveal" data-tilt data-spine="amber">
-              <div class="book-meta">
-                <span class="book-domain">Educação &amp; Autonomia</span>
-                <span>📖</span>
+          <div class="action-chapters">
+            <article class="chapter">
+              <div class="chapter-hrs">120h<span>3 edições</span></div>
+              <div>
+                <h3>Comissão de Acolhimento IFBA (2024.1 · 2024.2 · 2025.1)</h3>
+                <p>Organização de recepções acadêmicas, mediação de atividades e orientação para novos ingressantes, fortalecendo o senso de pertencimento desde o primeiro semestre.</p>
+                <div class="mono-tags"><span class="mono-tag">Liderança</span><span class="mono-tag">Eventos C&amp;T</span><span class="mono-tag">Comunidade</span></div>
               </div>
-              <h3 class="book-author">Paulo Freire</h3>
-              <div class="book-title">Pedagogia da Autonomia</div>
-              <p class="book-quote">"Ensinar não é transferir conhecimento, mas criar as possibilidades para a sua própria produção ou a sua construção."</p>
-              <p class="book-why">Inspira diretamente meu olhar sobre educação inclusiva, monitoria e plataformas digitais que dão protagonismo ao estudante.</p>
             </article>
 
-            <article class="glass-card book-card reveal" data-tilt data-spine="violet">
-              <div class="book-meta">
-                <span class="book-domain">Inclusão &amp; Pertencimento</span>
-                <span>✨</span>
+            <article class="chapter">
+              <div class="chapter-hrs">90h<span>Voluntária</span></div>
+              <div>
+                <h3>Voluntariado SOUPARÇA — Permanência e Êxito</h3>
+                <p>Atuação voluntária no acompanhamento pedagógico de estudantes em risco de evasão escolar, promovendo escuta ativa, inclusão e redes de apoio dentro do campus.</p>
+                <div class="mono-tags"><span class="mono-tag">Educação Inclusiva</span><span class="mono-tag">Monitoria</span><span class="mono-tag">Permanência</span></div>
               </div>
-              <h3 class="book-author">bell hooks</h3>
-              <div class="book-title">Ensinando a Transgredir</div>
-              <p class="book-quote">"A sala de aula continua sendo o espaço mais radical de possibilidades na academia."</p>
-              <p class="book-why">Guia minha atuação em projetos de acolhimento e permanência (SOUPARÇA), lembrando que escuta e afeto também são tecnologia.</p>
             </article>
 
-            <article class="glass-card book-card reveal" data-tilt data-spine="cyan">
-              <div class="book-meta">
-                <span class="book-domain">Redes de Computadores</span>
-                <span>🌐</span>
+            <article class="chapter">
+              <div class="chapter-hrs">20h+<span>Oficinas</span></div>
+              <div>
+                <h3>Workshop "Tecendo o Futuro: Redes Digitais" &amp; Internet na Prática</h3>
+                <p>Oficinas práticas desmistificando cabos, roteadores e funcionamento real da internet para estudantes e comunidade — teoria conectada à mão na massa.</p>
+                <div class="mono-tags"><span class="mono-tag">Redes Digitais</span><span class="mono-tag">Acolhimento XIII</span><span class="mono-tag">Divulgação Científica</span></div>
               </div>
-              <h3 class="book-author">Andrew S. Tanenbaum</h3>
-              <div class="book-title">Redes de Computadores</div>
-              <p class="book-quote">"A beleza das redes está na abstração em camadas: cada protocolo resolve um problema complexo com elegância."</p>
-              <p class="book-why">Base fundamental da minha graduação no IFBA para dominar camadas TCP/IP, roteamento, QoS e redes programáveis.</p>
-            </article>
-
-            <article class="glass-card book-card reveal" data-tilt data-spine="emerald">
-              <div class="book-meta">
-                <span class="book-domain">UX &amp; Design Humano</span>
-                <span>🎨</span>
-              </div>
-              <h3 class="book-author">Don Norman</h3>
-              <div class="book-title">O Design do Dia a Dia</div>
-              <p class="book-quote">"Bom design é muito mais difícil de notar do que mau design, porque se encaixa tão bem às nossas necessidades que se torna invisível."</p>
-              <p class="book-why">Referência diária nos meus estudos de UX/UI, Figma e acessibilidade WCAG na Plataforma-Redes.</p>
-            </article>
-
-            <article class="glass-card book-card reveal" data-tilt data-spine="amber">
-              <div class="book-meta">
-                <span class="book-domain">Tecnologia &amp; Aprendizagem</span>
-                <span>🧩</span>
-              </div>
-              <h3 class="book-author">Seymour Papert</h3>
-              <div class="book-title">A Máquina das Crianças</div>
-              <p class="book-quote">"O papel do professor é criar condições para a invenção, em vez de fornecer conhecimento pronto."</p>
-              <p class="book-why">Conecta computação, oficinas mão-na-massa e construcionismo — exatamente como levamos redes na prática para novos alunos.</p>
-            </article>
-
-            <article class="glass-card book-card reveal" data-tilt data-spine="cyan">
-              <div class="book-meta">
-                <span class="book-domain">Pioneirismo em TI</span>
-                <span>💻</span>
-              </div>
-              <h3 class="book-author">Grace Hopper</h3>
-              <div class="book-title">Pioneira dos Compiladores &amp; Linguagens</div>
-              <p class="book-quote">"A frase mais perigosa da língua é: 'sempre fizemos assim'."</p>
-              <p class="book-why">Representa a coragem feminina na computação e a busca por tornar máquinas e sistemas mais compreensíveis para humanos.</p>
             </article>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ================================================================
-           07. SONHOS, VISÃO & CONTATO
-           ================================================================ -->
-      <section id="contato" class="block">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-eyebrow"><span class="dot"></span> 07 · Horizonte &amp; Conexão</span>
-            <h2 class="section-title">Visão de Futuro &amp; <span class="grad-text">Contato</span></h2>
-            <p class="section-subtitle">
-              Vamos construir juntos projetos em Redes, Educação Inclusiva, UX/UI ou Inteligência Artificial?
+    <!-- ================================================================
+         04. CERTIFICADOS — INDEX TABLE EDITORIAL
+         ================================================================ -->
+    <section id="certificados" class="band">
+      <div class="wrap">
+        <div class="sec-meta sec-reveal">
+          <span><strong>04</strong> // CERTIFICADOS PRINCIPAIS</span>
+          <span>450+ HORAS · 4 INSTITUIÇÕES</span>
+        </div>
+
+        <h2 class="display-h2 sec-reveal">Formação <em>contínua</em> &amp;<br>certificações-chave.</h2>
+
+        <div class="filter-strip sec-reveal">
+          <button class="f-tab active" type="button" data-fgroup="certs" data-f="all">Todos</button>
+          <button class="f-tab" type="button" data-fgroup="certs" data-f="redes">Redes &amp; TI</button>
+          <button class="f-tab" type="button" data-fgroup="certs" data-f="educacao">Educação &amp; Inclusão</button>
+          <button class="f-tab" type="button" data-fgroup="certs" data-f="ux">UX/UI &amp; Neurociência</button>
+          <button class="f-tab" type="button" data-fgroup="certs" data-f="ia">Inteligência Artificial</button>
+        </div>
+
+        <div class="cert-table">
+          <div class="cert-row" data-cat="educacao">
+            <span class="cert-idx">01</span>
+            <div class="cert-name">Comissão de Acolhimento 2024.1, 2024.2 e 2025.1<span class="cert-sub">Organização institucional e acolhimento universitário</span></div>
+            <span class="cert-org">IFBA SAJ</span>
+            <span class="cert-hr">120h</span>
+          </div>
+          <div class="cert-row" data-cat="educacao">
+            <span class="cert-idx">02</span>
+            <div class="cert-name">Voluntariado SOUPARÇA — Permanência e Êxito<span class="cert-sub">Apoio pedagógico e combate à evasão estudantil</span></div>
+            <span class="cert-org">IFBA SAJ</span>
+            <span class="cert-hr">90h</span>
+          </div>
+          <div class="cert-row" data-cat="ux">
+            <span class="cert-idx">03</span>
+            <div class="cert-name">Design Centrado no Usuário<span class="cert-sub">Extensão universitária em UX, pesquisa e acessibilidade</span></div>
+            <span class="cert-org">PUCRS</span>
+            <span class="cert-hr">10h</span>
+          </div>
+          <div class="cert-row" data-cat="ux educacao">
+            <span class="cert-idx">04</span>
+            <div class="cert-name">Neurociência do Desenvolvimento<span class="cert-sub">Cognição, aprendizagem e diversidade neurológica</span></div>
+            <span class="cert-org">PUCRS</span>
+            <span class="cert-hr">10h</span>
+          </div>
+          <div class="cert-row" data-cat="educacao">
+            <span class="cert-idx">05</span>
+            <div class="cert-name">Educação Inclusiva<span class="cert-sub">Práticas pedagógicas inclusivas e equidade educacional</span></div>
+            <span class="cert-org">Fundação Bradesco</span>
+            <span class="cert-hr">20h</span>
+          </div>
+          <div class="cert-row" data-cat="redes">
+            <span class="cert-idx">06</span>
+            <div class="cert-name">Workshop Tecendo o Futuro: Redes Digitais + Internet na Prática<span class="cert-sub">Infraestrutura, roteamento e conectividade aplicada</span></div>
+            <span class="cert-org">IFBA SAJ</span>
+            <span class="cert-hr">20h+</span>
+          </div>
+          <div class="cert-row" data-cat="ux">
+            <span class="cert-idx">07</span>
+            <div class="cert-name">Interfaces com Figma (20h) &amp; UX/UI Design (4h)<span class="cert-sub">Prototipagem interativa e design systems</span></div>
+            <span class="cert-org">IFBA SAJ</span>
+            <span class="cert-hr">24h</span>
+          </div>
+          <div class="cert-row" data-cat="ia">
+            <span class="cert-idx">08</span>
+            <div class="cert-name">Imersão IA na Prática, Agentes de IA &amp; Mini Review Científico<span class="cert-sub">Automação com agentes e pesquisa com IA generativa</span></div>
+            <span class="cert-org">DAXUS · Dr. Harrson</span>
+            <span class="cert-hr">20h</span>
+          </div>
+          <div class="cert-row" data-cat="redes">
+            <span class="cert-idx">09</span>
+            <div class="cert-name">Trilha TI: Projetos de Sistemas (15h), Fundamentos TI (7h), Excel (20h) &amp; Office<span class="cert-sub">Base de sistemas, hardware, software e análise de dados</span></div>
+            <span class="cert-org">Fundação Bradesco</span>
+            <span class="cert-hr">65h+</span>
+          </div>
+          <div class="cert-row" data-cat="ia redes">
+            <span class="cert-idx">10</span>
+            <div class="cert-name">Green Software Development, Pentest, Unity 3D &amp; Texto Acadêmico<span class="cert-sub">Sustentabilidade em TI, segurança ofensiva básica e escrita científica</span></div>
+            <span class="cert-org">DIO &amp; IFBA</span>
+            <span class="cert-hr">19h</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         05. LIVROS & PENSADORES
+         ================================================================ -->
+    <section id="livros" class="band">
+      <div class="wrap">
+        <div class="sec-meta sec-reveal">
+          <span><strong>05</strong> // BIBLIOTECA &amp; REFERÊNCIAS</span>
+          <span>PEDAGOGIA · REDES · DESIGN · COMPUTAÇÃO</span>
+        </div>
+
+        <h2 class="display-h2 sec-reveal">Livros &amp; <em>pensadores</em><br>que moldam meu olhar.</h2>
+
+        <div class="books-hero sec-reveal">
+          <img src="assets/images/books-constellation.jpg" alt="Livros abertos irradiando linhas luminosas de rede e conhecimento" data-zoom="assets/images/books-constellation.jpg" data-cap="Diálogo entre livros clássicos de educação libertadora e engenharia de redes" data-cursor="AMPLIAR">
+          <div>
+            <h3>Onde a Pedagogia encontra os Protocolos.</h3>
+            <p>
+              A forma como projeto uma topologia SDN ou desenho uma tela acessível nasce diretamente da leitura cruzada entre educadores críticos, engenheiros de redes e pioneiras da computação.
             </p>
           </div>
-
-          <div class="vision-grid reveal">
-            <div class="glass-card vision-card" data-tilt>
-              <span class="v-emoji">♿</span>
-              <h3>Tecnologia que inclui</h3>
-              <p>Produtos digitais acessíveis desde a arquitetura, respeitando diferentes formas de aprender.</p>
-            </div>
-            <div class="glass-card vision-card" data-tilt>
-              <span class="v-emoji">🌱</span>
-              <h3>Educação transformadora</h3>
-              <p>Democratizar o acesso ao conhecimento na Bahia e no Brasil com design e comunidade.</p>
-            </div>
-            <div class="glass-card vision-card" data-tilt>
-              <span class="v-emoji">🔀</span>
-              <h3>Redes inteligentes</h3>
-              <p>Levar SDN, QoS e segurança acessível para escolas, campi públicos e empresas regionais.</p>
-            </div>
-            <div class="glass-card vision-card" data-tilt>
-              <span class="v-emoji">🤖</span>
-              <h3>IA no cotidiano</h3>
-              <p>Criar agentes e automações úteis para pessoas comuns, sem barreiras técnicas.</p>
-            </div>
-            <div class="glass-card vision-card" data-tilt>
-              <span class="v-emoji">☀️</span>
-              <h3>Raízes na Bahia</h3>
-              <p>Mostrar que é possível construir ciência e engenharia de ponta a partir do Nordeste.</p>
-            </div>
-          </div>
-
-          <div class="contact-grid">
-            <div class="glass-card contact-panel reveal">
-              <h3>Canais Diretos</h3>
-              <p style="color: var(--text-muted); font-size: 0.95rem;">
-                Aberta a colaborações acadêmicas, projetos de Redes/SDN, pesquisa em Educação Inclusiva, UX/UI e oportunidades em tecnologia.
-              </p>
-              <div class="social-list">
-                <a class="social-link" href="mailto:anapeixoto.oficial@gmail.com">
-                  <span class="social-badge">@</span>
-                  <div>
-                    <strong>E-mail</strong>
-                    <div style="font-size:0.84rem; color:var(--text-muted);">anapeixoto.oficial@gmail.com</div>
-                  </div>
-                </a>
-                <a class="social-link" href="https://github.com/anapeixotooficial" target="_blank" rel="noopener">
-                  <span class="social-badge">{}</span>
-                  <div>
-                    <strong>GitHub</strong>
-                    <div style="font-size:0.84rem; color:var(--text-muted);">github.com/anapeixotooficial</div>
-                  </div>
-                </a>
-                <a class="social-link" href="https://instagram.com/aannapeixoto" target="_blank" rel="noopener">
-                  <span class="social-badge">IG</span>
-                  <div>
-                    <strong>Instagram</strong>
-                    <div style="font-size:0.84rem; color:var(--text-muted);">@aannapeixoto</div>
-                  </div>
-                </a>
-                <a class="social-link" href="https://linkedin.com/in/anapeixoto" target="_blank" rel="noopener">
-                  <span class="social-badge">in</span>
-                  <div>
-                    <strong>LinkedIn</strong>
-                    <div style="font-size:0.84rem; color:var(--text-muted);">linkedin.com/in/anapeixoto</div>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-            <form class="glass-card contact-form reveal" id="contact-form" novalidate>
-              <h3>Envie uma mensagem</h3>
-              <div class="field">
-                <label for="nome">Nome</label>
-                <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
-              </div>
-              <div class="field">
-                <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" placeholder="seu@email.com" required>
-              </div>
-              <div class="field">
-                <label for="assunto">Assunto</label>
-                <input type="text" id="assunto" name="assunto" placeholder="Ex.: Projeto de Redes, Educação Inclusiva, UX...">
-              </div>
-              <div class="field">
-                <label for="mensagem">Mensagem</label>
-                <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte sua ideia ou convite..." required></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Enviar pacote de contato →</button>
-            </form>
-          </div>
         </div>
-      </section>
 
-    </main>
+        <div class="shelf-grid">
+          <article class="book-folio">
+            <span class="book-cat">01 // EDUCAÇÃO &amp; AUTONOMIA</span>
+            <h3 class="book-author-name">Paulo Freire</h3>
+            <div class="book-work">Pedagogia da Autonomia</div>
+            <blockquote class="book-excerpt">"Ensinar não é transferir conhecimento, mas criar as possibilidades para a sua própria produção ou a sua construção."</blockquote>
+            <p class="book-note">A base ética de tudo que faço em monitoria, acolhimento e plataformas de ensino inclusivo.</p>
+          </article>
 
-    <footer>
-      <p>© 2026 <strong>Ana Beatriz Moreira Peixoto</strong> · Redes de Computadores &amp; Educação Inclusiva · IFBA SAJ — Bahia, Brasil</p>
-    </footer>
-  </div>
+          <article class="book-folio">
+            <span class="book-cat">02 // INCLUSÃO &amp; PERTENCIMENTO</span>
+            <h3 class="book-author-name">bell hooks</h3>
+            <div class="book-work">Ensinando a Transgredir</div>
+            <blockquote class="book-excerpt">"A sala de aula continua sendo o espaço mais radical de possibilidades na academia."</blockquote>
+            <p class="book-note">Inspira minha atuação no SOUPARÇA e lembra que escuta ativa e afeto também transformam espaços técnicos.</p>
+          </article>
 
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada de imagem">
-    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Fechar visualização">✕</button>
-    <div class="lightbox-inner">
+          <article class="book-folio">
+            <span class="book-cat">03 // ARQUITETURA DE REDES</span>
+            <h3 class="book-author-name">Andrew S. Tanenbaum</h3>
+            <div class="book-work">Redes de Computadores</div>
+            <blockquote class="book-excerpt">"A elegância das redes nasce da abstração em camadas: cada protocolo resolve um desafio complexo com precisão."</blockquote>
+            <p class="book-note">Companheiro constante no IFBA para dominar TCP/IP, roteamento, QoS e redes programáveis.</p>
+          </article>
+
+          <article class="book-folio">
+            <span class="book-cat">04 // DESIGN HUMANO</span>
+            <h3 class="book-author-name">Don Norman</h3>
+            <div class="book-work">O Design do Dia a Dia</div>
+            <blockquote class="book-excerpt">"Bom design se encaixa tão bem às necessidades humanas que se torna invisível."</blockquote>
+            <p class="book-note">Norteia meus protótipos em Figma e as decisões de acessibilidade WCAG na Plataforma-Redes.</p>
+          </article>
+
+          <article class="book-folio">
+            <span class="book-cat">05 // CONSTRUCIONISMO</span>
+            <h3 class="book-author-name">Seymour Papert</h3>
+            <div class="book-work">A Máquina das Crianças</div>
+            <blockquote class="book-excerpt">"Educar é criar condições para a invenção, não apenas entregar respostas prontas."</blockquote>
+            <p class="book-note">Traduz o espírito das nossas oficinas práticas de redes digitais e experimentação tecnológica.</p>
+          </article>
+
+          <article class="book-folio">
+            <span class="book-cat">06 // PIONEIRISMO EM TI</span>
+            <h3 class="book-author-name">Grace Hopper</h3>
+            <div class="book-work">Pioneira dos Compiladores</div>
+            <blockquote class="book-excerpt">"A frase mais perigosa da língua é: 'sempre fizemos assim'."</blockquote>
+            <p class="book-note">Referência de coragem feminina na computação e da luta por tornar a tecnologia legível para humanos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         06. CONTATO
+         ================================================================ -->
+    <section id="contato" class="band">
+      <div class="wrap">
+        <div class="sec-meta sec-reveal">
+          <span><strong>06</strong> // CONEXÃO &amp; COLABORAÇÃO</span>
+          <span>BAHIA, BRASIL · DISPONÍVEL PARA PROJETOS</span>
+        </div>
+
+        <div class="contact-layout">
+          <div class="sec-reveal">
+            <p class="big-quote">
+              Vamos construir <em>redes mais inteligentes</em> e uma <em>educação mais acessível</em>?
+            </p>
+            <div class="channel-list">
+              <a class="channel-item" href="mailto:anapeixoto.oficial@gmail.com" data-cursor="EMAIL">
+                <div><span>E-MAIL DIRETO</span><br><strong>anapeixoto.oficial@gmail.com</strong></div>
+                <span>↗</span>
+              </a>
+              <a class="channel-item" href="https://github.com/anapeixotooficial" target="_blank" rel="noopener" data-cursor="CODE">
+                <div><span>GITHUB</span><br><strong>github.com/anapeixotooficial</strong></div>
+                <span>↗</span>
+              </a>
+              <a class="channel-item" href="https://instagram.com/aannapeixoto" target="_blank" rel="noopener" data-cursor="SOCIAL">
+                <div><span>INSTAGRAM</span><br><strong>@aannapeixoto</strong></div>
+                <span>↗</span>
+              </a>
+              <a class="channel-item" href="https://linkedin.com/in/anapeixoto" target="_blank" rel="noopener" data-cursor="PERFIL">
+                <div><span>LINKEDIN</span><br><strong>linkedin.com/in/anapeixoto</strong></div>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="form-box sec-reveal" id="contact-form" novalidate>
+            <div class="f-group">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" placeholder="Seu nome completo" required>
+            </div>
+            <div class="f-group">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" placeholder="seu@email.com" required>
+            </div>
+            <div class="f-group">
+              <label for="assunto">Assunto</label>
+              <input type="text" id="assunto" placeholder="Redes, SDN, Educação Inclusiva, UX ou IA...">
+            </div>
+            <div class="f-group">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" rows="4" placeholder="Conte sua ideia ou convite..." required></textarea>
+            </div>
+            <button type="submit" class="mag-btn" data-cursor="ENVIAR" style="align-self: flex-start;">
+              <span>Enviar Mensagem</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 ANA BEATRIZ MOREIRA PEIXOTO</span>
+      <span>IFBA CAMPUS SANTO ANTÔNIO DE JESUS · BAHIA, BRASIL</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada">
+    <button class="lightbox-x" id="lightbox-x" type="button" aria-label="Fechar">ESC</button>
+    <div class="lightbox-box">
       <img id="lightbox-img" src="" alt="">
-      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <p id="lightbox-cap"></p>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/network-canvas.js"></script>
-  <script src="js/terminal.js"></script>
-  <script src="js/app.js"></script>
+  <!-- GSAP 3 + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/blueprint-bg.js"></script>
+  <script src="js/motion.js"></script>
 </body>
 </html>
