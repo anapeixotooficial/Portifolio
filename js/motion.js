@@ -176,10 +176,12 @@
      5. ANIMAÇÕES COREOGRAFADAS POR SEÇÃO (CADA SEÇÃO TEM TRANSIÇÃO PRÓPRIA)
      ------------------------------------------------------------------------ */
   if (!reducedMotion && hasGSAP) {
-    /* HERO: Máscara tipográfica por linha + Ken Burns lento no retrato da Ana */
+    /* HERO: Máscara tipográfica por linha + revelação editorial do retrato da Ana */
     const heroTl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     heroTl
-      .from('.hero-portrait-bg', { scale: 1.12, duration: 1.8, ease: 'power2.out' }, 0)
+      .from('.hero-portrait-mask', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.35 }, 0.1)
+      .from('.hero-portrait-bg', { scale: 1.12, duration: 1.6, ease: 'power2.out' }, 0.1)
+      .from('.hero-portrait-caption', { y: 16, opacity: 0, duration: 0.8 }, 0.65)
       .from('.hero-kicker', { y: 18, opacity: 0, duration: 0.8 }, 0.15)
       .from('.hero-name .line-inner', { yPercent: 112, duration: 1.15, stagger: 0.12 }, 0.22)
       .from('.hero-statement', { y: 26, opacity: 0, duration: 0.95 }, 0.52)
