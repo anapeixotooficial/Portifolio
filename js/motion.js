@@ -390,61 +390,39 @@
   if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
 
-  // Formulário com envio real via FormSubmit
+  // Formulário com envio direto nativo via FormSubmit para anapeixoto.oficial@gmail.com
   const form = document.getElementById('contact-form');
   const feedback = document.getElementById('form-feedback');
   const submitBtn = document.getElementById('submit-btn');
 
+  // Exibe confirmação quando retorna do envio (?enviado=1)
+  if (new URLSearchParams(window.location.search).get('enviado') === '1' && feedback) {
+    feedback.textContent = 'Mensagem enviada com sucesso para anapeixoto.oficial@gmail.com.';
+  }
+
   if (form) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    form.addEventListener('submit', (e) => {
       const nome = document.getElementById('nome').value.trim();
       const email = document.getElementById('email').value.trim();
       const assunto = document.getElementById('assunto').value.trim();
       const msg = document.getElementById('mensagem').value.trim();
 
       if (!nome || !email || !msg) {
+        e.preventDefault();
         if (feedback) feedback.textContent = 'Preencha nome, e-mail e mensagem antes de enviar.';
         return;
+      }
+
+      const hiddenSub = form.querySelector('input[name="_subject"]');
+      if (hiddenSub && assunto) {
+        hiddenSub.value = `[Portfólio] ${assunto}`;
       }
 
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Enviando...';
       }
-      if (feedback) feedback.textContent = '';
-
-      try {
-        const res = await fetch('https://formsubmit.co/ajax/anapeixoto.oficial@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            name: nome,
-            email: email,
-            _subject: assunto ? `[Portfólio] ${assunto}` : `[Portfólio] Nova mensagem de ${nome}`,
-            message: msg,
-            _template: 'table',
-            _captcha: 'false'
-          })
-        });
-        const data = await res.json();
-        if (res.ok && (data.success === 'true' || data.success === true)) {
-          form.reset();
-          if (feedback) feedback.textContent = 'Mensagem enviada com sucesso para anapeixoto.oficial@gmail.com.';
-        } else {
-          throw new Error(data.message || 'Falha no envio');
-        }
-      } catch (err) {
-        if (feedback) feedback.textContent = 'Abrindo seu cliente de e-mail como alternativa...';
-        const s = encodeURIComponent(assunto || 'Contato via Portfólio — Ana Peixoto');
-        const b = encodeURIComponent(`Nome: ${nome}\nE-mail: ${email}\n\n${msg}`);
-        window.location.href = `mailto:anapeixoto.oficial@gmail.com?subject=${s}&body=${b}`;
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Enviar Mensagem';
-        }
-      }
+      if (feedback) feedback.textContent = 'Enviando mensagem para anapeixoto.oficial@gmail.com...';
     });
   }
 })();

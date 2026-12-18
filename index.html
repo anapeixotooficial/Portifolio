@@ -659,10 +659,22 @@
             </div>
           </div>
 
-          <form class="editorial-form" id="contact-form" novalidate>
+          <form
+            class="editorial-form"
+            id="contact-form"
+            action="https://formsubmit.co/anapeixoto.oficial@gmail.com"
+            method="POST"
+            novalidate
+          >
+            <input type="hidden" name="_subject" value="Nova mensagem do Portfólio — Ana Peixoto">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://anapeixotooficial.github.io/Portifolio/?enviado=1#contato">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
             <div class="field-line">
               <label for="nome">Nome</label>
-              <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+              <input type="text" id="nome" name="name" placeholder="Seu nome completo" required>
             </div>
             <div class="field-line">
               <label for="email">E-mail</label>
@@ -670,11 +682,11 @@
             </div>
             <div class="field-line">
               <label for="assunto">Assunto</label>
-              <input type="text" id="assunto" name="assunto" placeholder="Redes, Educação Inclusiva, Oficinas ou Projetos...">
+              <input type="text" id="assunto" name="subject" placeholder="Redes, Educação Inclusiva, Oficinas ou Projetos...">
             </div>
             <div class="field-line">
               <label for="mensagem">Mensagem</label>
-              <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte sua ideia ou convite..." required></textarea>
+              <textarea id="mensagem" name="message" rows="4" placeholder="Conte sua ideia ou convite..." required></textarea>
             </div>
             <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
             <button type="submit" id="submit-btn" class="submit-editorial">Enviar Mensagem</button>
