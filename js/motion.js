@@ -230,11 +230,21 @@
   if (out && inp) {
     const cmds = {
       help: () => [
-        'Comandos: whoami | sdn | qos | educacao | livros | clear'
+        'Comandos: whoami | docencia | lattes | sdn | qos | livros | clear'
       ],
       whoami: () => [
-        'Ana Beatriz Moreira Peixoto — Redes de Computadores (IFBA SAJ, BA).',
-        'Foco: Hybrid SDN, QoS, Defesa em Profundidade, UX/UI e Educação Inclusiva.'
+        'Ana Beatriz Moreira Peixoto (PEIXOTO, A. B. M.) — IFBA SAJ, Bahia.',
+        'Professora de Capacitação em Informática (CBI) · Graduanda em Redes de Computadores.'
+      ],
+      docencia: () => [
+        '[DOC] Professora de Capacitação em Informática — CBI Informática (2026–atual)',
+        '[OFC] Ministrante: Internet na Prática: Redes, Roteadores e Configurações (IFBA 2025)',
+        '[MAT] Material didático autoral: Tecnologia Wi-Fi e Propagação de RF (2025)',
+        '[EXT] Voluntária SOUPARÇA (90h) · CPAA Acolhimento (120h) · Monitora XIV Acolhimento (30h)'
+      ],
+      lattes: () => [
+        'CNPq Lattes ID: 1722613087270154',
+        'Link: http://lattes.cnpq.br/1722613087270154'
       ],
       sdn: () => [
         '[UP] OpenDaylight (OpenFlow 1.3 + NETCONF) + Mininet Failover OK.',
@@ -242,11 +252,6 @@
       ],
       qos: () => [
         '[LAB] 30 rodadas (IC 95%): RTT Caixas -93.8% | Perda 0.00% | Jitter -90.6%.'
-      ],
-      educacao: () => [
-        '[EXT] Comissão de Acolhimento IFBA: 120h (2024.1–2025.1)',
-        '[EXT] Voluntariado SOUPARÇA Permanência & Êxito: 90h',
-        '[WEB] Plataforma-Redes orientada a diretrizes WCAG.'
       ],
       livros: () => [
         'Paulo Freire · bell hooks · Andrew Tanenbaum · Don Norman · Seymour Papert · Grace Hopper'
@@ -348,31 +353,89 @@
     navAs.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
   }, { passive: true });
 
-  // Form + Toast
+  // Form com envio REAL via FormSubmit AJAX (entrega direto em anapeixoto.oficial@gmail.com)
   const form = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+  const submitBtn = document.getElementById('submit-btn');
   const toast = document.getElementById('toast');
   const notify = (m) => {
     if (!toast) return;
     toast.textContent = m;
     toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 3400);
+    setTimeout(() => toast.classList.remove('show'), 4000);
   };
 
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const nome = document.getElementById('nome').value.trim();
       const email = document.getElementById('email').value.trim();
       const assunto = document.getElementById('assunto').value.trim();
       const msg = document.getElementById('mensagem').value.trim();
+
       if (!nome || !email || !msg) {
+        if (formStatus) {
+          formStatus.className = 'form-status err';
+          formStatus.textContent = 'Preencha nome, e-mail e mensagem antes de enviar.';
+        }
         notify('Preencha nome, e-mail e mensagem.');
         return;
       }
-      notify('Abrindo aplicativo de e-mail...');
-      const s = encodeURIComponent(assunto || 'Contato via Portfólio — Ana Peixoto');
-      const b = encodeURIComponent(`Nome: ${nome}\nE-mail: ${email}\n\n${msg}`);
-      window.location.href = `mailto:anapeixoto.oficial@gmail.com?subject=${s}&body=${b}`;
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.querySelector('span').textContent = 'Enviando...';
+      }
+      if (formStatus) {
+        formStatus.className = 'form-status';
+        formStatus.style.display = 'none';
+      }
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/anapeixoto.oficial@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: nome,
+            email: email,
+            _subject: assunto ? `[Portfólio] ${assunto}` : `[Portfólio] Nova mensagem de ${nome}`,
+            message: msg,
+            _template: 'table',
+            _captcha: 'false'
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok && (data.success === 'true' || data.success === true)) {
+          form.reset();
+          if (formStatus) {
+            formStatus.className = 'form-status ok';
+            formStatus.style.display = 'block';
+            formStatus.textContent = 'Mensagem enviada com sucesso para anapeixoto.oficial@gmail.com!';
+          }
+          notify('E-mail enviado com sucesso!');
+        } else {
+          throw new Error(data.message || 'Falha no envio');
+        }
+      } catch (err) {
+        if (formStatus) {
+          formStatus.className = 'form-status err';
+          formStatus.style.display = 'block';
+          formStatus.textContent = 'Não foi possível enviar automaticamente. Abrindo seu cliente de e-mail...';
+        }
+        notify('Abrindo aplicativo de e-mail como alternativa...');
+        const s = encodeURIComponent(assunto || 'Contato via Portfólio — Ana Peixoto');
+        const b = encodeURIComponent(`Nome: ${nome}\nE-mail: ${email}\n\n${msg}`);
+        window.location.href = `mailto:anapeixoto.oficial@gmail.com?subject=${s}&body=${b}`;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.querySelector('span').textContent = 'Enviar Mensagem';
+        }
+      }
     });
   }
 })();
